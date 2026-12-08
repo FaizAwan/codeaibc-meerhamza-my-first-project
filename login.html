@@ -55,6 +55,7 @@
 
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 
@@ -111,6 +112,7 @@
       <section class="login-card" aria-labelledby="login-title">
 
         <header class="login-card-header">
+          <span class="demo-badge">Demo Admin Login</span>
           <h1 id="login-title">Welcome back</h1>
           <p>Log in to manage bike ride bookings and parcel deliveries.</p>
         </header>
@@ -120,23 +122,28 @@
           Demo mode: any details open the dashboard. No real authentication is performed.
         </p>
 
+        <!-- Cute note about the pre-filled demo credentials -->
+        <p class="cute-note" role="note">
+          <span aria-hidden="true">🐾</span> Admin credentials are pre-filled for easy access.
+        </p>
+
         <!-- Frontend-only demo form. Uses GET to the local dashboard.html page.
              No server, API or database request is made, and the password is never
              placed in the URL because it is not submitted to any server. -->
         <form class="login-form" id="login-form" action="dashboard.html" method="get">
 
           <div class="field">
-            <label class="field-label" for="email">Email address</label>
+            <label class="field-label" for="username">Username</label>
             <input
               class="field-input"
-              id="email"
-              name="email"
-              type="email"
-              autocomplete="email"
-              placeholder="you@company.com"
+              id="username"
+              name="username"
+              type="text"
+              autocomplete="username"
+              value="admin"
               required
-              aria-describedby="email-error">
-            <p class="field-error" id="email-error">Enter a valid email address, such as name@company.com.</p>
+              aria-describedby="username-error">
+            <p class="field-error" id="username-error">Please enter a username.</p>
           </div>
 
           <div class="field">
@@ -147,11 +154,10 @@
               name="password"
               type="password"
               autocomplete="current-password"
-              placeholder="At least 8 characters"
+              value="admin"
               required
-              minlength="8"
               aria-describedby="password-error">
-            <p class="field-error" id="password-error">Password must be at least 8 characters long.</p>
+            <p class="field-error" id="password-error">Please enter your password.</p>
           </div>
 
           <div class="login-options">
@@ -167,7 +173,9 @@
             Password reset is coming soon. Please contact your RideNova administrator for now.
           </div>
 
-          <button class="btn btn-primary login-submit" type="submit">Log in</button>
+          <button class="btn btn-primary login-submit" type="submit">
+            <span>Log in to dashboard</span>
+          </button>
         </form>
 
         <p class="login-footer-note">Need access? Ask your RideNova administrator.</p>

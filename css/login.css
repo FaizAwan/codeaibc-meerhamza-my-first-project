@@ -336,15 +336,43 @@
   color: var(--color-text-muted);
 }
 
+/* Demo label above the heading (pastel pill) */
+.demo-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: var(--space-3);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #f1e9ff, #dbeeff);
+  border: 1px solid #d9cbff;
+  color: var(--color-purple-700);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 /* Demo notice (frontend-only, no real authentication) */
 .demo-notice {
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-3);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
   background: linear-gradient(135deg, var(--color-sky-100), var(--color-purple-100));
   border: 1px solid #d6e4ff;
   font-size: var(--text-sm);
   color: var(--color-navy-800);
+}
+
+/* Cute pastel note about pre-filled credentials */
+.cute-note {
+  margin-bottom: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #fff0f6, #f3ecff);
+  border: 1px dashed #f5b8d6;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: #7a2e5c;
 }
 
 /* Form layout */
@@ -392,11 +420,20 @@
   color: var(--color-purple-700);
 }
 
-/* Full-width primary button */
+/* Full-width primary button, slightly more attractive */
 .login-submit {
   width: 100%;
   margin-top: var(--space-2);
   min-height: 52px;
+  font-size: var(--text-base);
+  letter-spacing: 0.02em;
+  background: linear-gradient(135deg, #3fb4ff 0%, #1f4fd1 45%, #8b5cf6 100%);
+  box-shadow: 0 10px 24px -8px rgba(112, 68, 240, 0.55);
+}
+
+.login-submit:hover {
+  box-shadow: 0 16px 32px -10px rgba(112, 68, 240, 0.65);
+  filter: brightness(1.05);
 }
 
 /* "Coming soon" note for forgot password (no extra page) */
