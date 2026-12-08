@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Tracking | RideNova Parcel and Rider Tracking</title>
+  <meta name="description" content="Follow RideNova riders and parcels in real time, with status timelines, ETAs and location updates for bike deliveries.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://example.com/tracking.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RideNova">
+  <meta property="og:title" content="Live Tracking | RideNova">
+  <meta property="og:description" content="Real-time rider and parcel tracking for bike delivery.">
+  <meta property="og:url" content="https://example.com/tracking.html">
+  <meta property="og:image" content="https://example.com/images/ridenova-og.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RideNova Live Tracking">
+  <meta name="twitter:description" content="Real-time rider and parcel tracking for bike delivery.">
+  <meta name="twitter:image" content="https://example.com/images/ridenova-og.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://example.com/tracking.html#webpage",
+        "url": "https://example.com/tracking.html",
+        "name": "Live Tracking | RideNova",
+        "isPartOf": { "@id": "https://example.com/#website" },
+        "inLanguage": "en-GB"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://example.com/#website",
+        "url": "https://example.com/",
+        "name": "RideNova",
+        "description": "Bike ride and parcel delivery management software."
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://example.com/#organization",
+        "name": "RideNova",
+        "url": "https://example.com/",
+        "logo": "https://example.com/images/ridenova-logo.png"
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell">
+
+    <aside class="sidebar" aria-label="Sidebar">
+      <div class="sidebar-brand">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <circle cx="24" cy="24" r="20" fill="none" stroke="#5cc2f2" stroke-width="4"/>
+          <circle cx="24" cy="24" r="6" fill="#ffffff"/>
+          <path d="M24 4v8M24 36v8M4 24h8M36 24h8" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          <path d="M37 11l-4 4" stroke="#5cc2f2" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Ride<span>Nova</span></span>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <ul class="sidebar-nav" style="list-style:none;margin:0;padding:0;">
+          <li>
+            <a class="nav-link" href="dashboard.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+              Dashboard
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="customers.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Customers
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="riders.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg>
+              Riders
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="bike-rides.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M12 17.5l-3-7h6l3 7M9 10.5l2-4h3"/></svg>
+              Bike Rides
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="parcels.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 7.3L12 12l8.7-4.7M12 22V12"/></svg>
+              Parcels
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="tracking.html" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Tracking
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="payments.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              Payments
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="earnings.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              Earnings
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="reports.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+              Reports
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="settings.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+              Settings
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-user">
+        <span class="avatar" aria-hidden="true">AK</span>
+        <div class="sidebar-user-text">
+          <strong>Amara Kingsley</strong>
+          <span>Operations Manager</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main">
+
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="dashboard.html">RideNova</a></li>
+            <li aria-current="page">Tracking</li>
+          </ol>
+        </nav>
+        <div class="topbar-actions">
+          <button class="notify" type="button" aria-label="Notifications, 3 unread">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <span class="notify-count" aria-hidden="true">3</span>
+          </button>
+          <div class="topbar-user">
+            <span class="avatar" aria-hidden="true">AK</span>
+            <div>
+              <strong>Amara Kingsley</strong>
+              <span>Operations Manager</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="main-content">
+
+        <div class="page-toolbar">
+          <section class="page-header" aria-labelledby="page-title">
+            <h1 id="page-title">Live Tracking</h1>
+            <p>Follow active riders and parcels, with status history and estimated arrival times.</p>
+          </section>
+          <div class="page-actions">
+            <button class="btn btn-ghost" type="button" title="Refresh tracking data">Refresh</button>
+          </div>
+        </div>
+
+        <section aria-labelledby="stats-title">
+          <h2 id="stats-title" class="visually-hidden">Tracking statistics</h2>
+          <div class="mini-stats">
+            <article class="card mini-stat">
+              <span class="stat-icon stat-icon--blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M12 17.5l-3-7h6l3 7M9 10.5l2-4h3"/></svg></span>
+              <div class="mini-stat-body">
+                <p class="mini-stat-value">22</p>
+                <p class="mini-stat-label">Riders on the move</p>
+              </div>
+            </article>
+            <article class="card mini-stat">
+              <span class="stat-icon stat-icon--green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/></svg></span>
+              <div class="mini-stat-body">
+                <p class="mini-stat-value">61</p>
+                <p class="mini-stat-label">Parcels in transit</p>
+              </div>
+            </article>
+            <article class="card mini-stat">
+              <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg></span>
+              <div class="mini-stat-body">
+                <p class="mini-stat-value">14 min</p>
+                <p class="mini-stat-label">Average ETA</p>
+              </div>
+            </article>
+            <article class="card mini-stat">
+              <span class="stat-icon stat-icon--navy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></span>
+              <div class="mini-stat-body">
+                <p class="mini-stat-value">96%</p>
+                <p class="mini-stat-label">On-time deliveries</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <div class="split-grid">
+
+          <section class="card list-card" aria-labelledby="active-title">
+            <div class="section-head">
+              <h2 id="active-title">Active deliveries</h2>
+              <span>Updated 2 min ago</span>
+            </div>
+
+            <form class="filter-bar" role="search" action="tracking.html" method="get" onsubmit="return false">
+              <div class="search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                <label class="visually-hidden" for="track-search">Search tracking</label>
+                <input class="field-input" id="track-search" name="q" type="search" placeholder="Search by parcel ID or rider">
+              </div>
+            </form>
+
+            <div class="table-scroll" tabindex="0" role="region" aria-labelledby="track-caption">
+              <table class="data-table">
+                <caption id="track-caption" class="visually-hidden">Active deliveries with parcel ID, rider, current location, progress, ETA, status and actions</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Parcel ID</th>
+                    <th scope="col">Rider</th>
+                    <th scope="col">Current location</th>
+                    <th scope="col">Progress</th>
+                    <th scope="col">ETA</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>PX-88104</td>
+                    <td>Kwame Mensah</td>
+                    <td class="cell-muted">Ring Road, near Kaneshie</td>
+                    <td><div class="meter"><div class="meter-track"><span class="meter-fill" style="--w: 70%;"></span></div><span class="meter-value">70%</span></div></td>
+                    <td class="cell-nowrap">15:20</td>
+                    <td><span class="badge badge-transit">In transit</span></td>
+                    <td>
+                      <div class="cell-actions">
+                        <button class="btn btn-sm btn-view" type="button" title="View tracking details">View</button>
+                        <button class="btn btn-sm btn-edit" type="button" title="Edit delivery">Edit</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>PX-88105</td>
+                    <td>Lena Fischer</td>
+                    <td class="cell-muted">Friedrichstraße, Mitte</td>
+                    <td><div class="meter"><div class="meter-track"><span class="meter-fill" style="--w: 40%;"></span></div><span class="meter-value">40%</span></div></td>
+                    <td class="cell-nowrap">16:05</td>
+                    <td><span class="badge badge-pickup">Picked up</span></td>
+                    <td>
+                      <div class="cell-actions">
+                        <button class="btn btn-sm btn-view" type="button" title="View tracking details">View</button>
+                        <button class="btn btn-sm btn-edit" type="button" title="Edit delivery">Edit</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>PX-88106</td>
+                    <td>Unassigned</td>
+                    <td class="cell-muted">Awaiting pickup, Lisbon St</td>
+                    <td><div class="meter"><div class="meter-track"><span class="meter-fill" style="--w: 10%;"></span></div><span class="meter-value">10%</span></div></td>
+                    <td class="cell-nowrap">17:40</td>
+                    <td><span class="badge badge-pending">Pending</span></td>
+                    <td>
+                      <div class="cell-actions">
+                        <button class="btn btn-sm btn-view" type="button" title="View tracking details">View</button>
+                        <button class="btn btn-sm btn-edit" type="button" title="Edit delivery">Edit</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>PX-88097</td>
+                    <td>Mateo Ortiz</td>
+                    <td class="cell-muted">Gran Via, near Callao</td>
+                    <td><div class="meter"><div class="meter-track"><span class="meter-fill" style="--w: 85%;"></span></div><span class="meter-value">85%</span></div></td>
+                    <td class="cell-nowrap">14:25</td>
+                    <td><span class="badge badge-transit">In transit</span></td>
+                    <td>
+                      <div class="cell-actions">
+                        <button class="btn btn-sm btn-view" type="button" title="View tracking details">View</button>
+                        <button class="btn btn-sm btn-edit" type="button" title="Edit delivery">Edit</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <aside class="card side-card" aria-labelledby="timeline-title">
+            <h2 id="timeline-title">Parcel PX-88104 timeline</h2>
+            <ol class="timeline">
+              <li>
+                <span class="timeline-dot timeline-dot--done" aria-hidden="true"></span>
+                <strong>Booked</strong>
+                <span>Today, 09:12 from Harbour Rd</span>
+              </li>
+              <li>
+                <span class="timeline-dot timeline-dot--done" aria-hidden="true"></span>
+                <strong>Picked up</strong>
+                <span>Today, 10:05 by Kwame Mensah</span>
+              </li>
+              <li>
+                <span class="timeline-dot timeline-dot--done" aria-hidden="true"></span>
+                <strong>In transit</strong>
+                <span>Today, 12:40 via Ring Road</span>
+              </li>
+              <li>
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <strong>Out for delivery</strong>
+                <span>Expected 15:00</span>
+              </li>
+              <li>
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <strong>Delivered</strong>
+                <span>ETA 15:20 to Hannah Clarke</span>
+              </li>
+            </ol>
+          </aside>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>

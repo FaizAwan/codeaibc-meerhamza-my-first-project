@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customers | RideNova Bike Delivery Management</title>
+  <meta name="description" content="Manage RideNova customers: view, add, edit and remove riders' customer accounts for bike rides and parcel deliveries.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://example.com/customers.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RideNova">
+  <meta property="og:title" content="Customers | RideNova">
+  <meta property="og:description" content="Customer management for bike ride and parcel delivery.">
+  <meta property="og:url" content="https://example.com/customers.html">
+  <meta property="og:image" content="https://example.com/images/ridenova-og.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RideNova Customers">
+  <meta name="twitter:description" content="Customer management for bike ride and parcel delivery.">
+  <meta name="twitter:image" content="https://example.com/images/ridenova-og.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://example.com/customers.html#webpage",
+        "url": "https://example.com/customers.html",
+        "name": "Customers | RideNova",
+        "isPartOf": { "@id": "https://example.com/#website" },
+        "inLanguage": "en-GB"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://example.com/#website",
+        "url": "https://example.com/",
+        "name": "RideNova",
+        "description": "Bike ride and parcel delivery management software."
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://example.com/#organization",
+        "name": "RideNova",
+        "url": "https://example.com/",
+        "logo": "https://example.com/images/ridenova-logo.png"
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell">
+
+    <aside class="sidebar" aria-label="Sidebar">
+      <div class="sidebar-brand">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <circle cx="24" cy="24" r="20" fill="none" stroke="#5cc2f2" stroke-width="4"/>
+          <circle cx="24" cy="24" r="6" fill="#ffffff"/>
+          <path d="M24 4v8M24 36v8M4 24h8M36 24h8" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          <path d="M37 11l-4 4" stroke="#5cc2f2" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Ride<span>Nova</span></span>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <ul class="sidebar-nav" style="list-style:none;margin:0;padding:0;">
+          <li>
+            <a class="nav-link" href="dashboard.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+              Dashboard
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="customers.html" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Customers
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="riders.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg>
+              Riders
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="bike-rides.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M12 17.5l-3-7h6l3 7M9 10.5l2-4h3"/></svg>
+              Bike Rides
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="parcels.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 7.3L12 12l8.7-4.7M12 22V12"/></svg>
+              Parcels
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="tracking.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Tracking
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="payments.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              Payments
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="earnings.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              Earnings
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="reports.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+              Reports
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="settings.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+              Settings
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-user">
+        <span class="avatar" aria-hidden="true">AK</span>
+        <div class="sidebar-user-text">
+          <strong>Amara Kingsley</strong>
+          <span>Operations Manager</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main">
+
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="dashboard.html">RideNova</a></li>
+            <li aria-current="page">Customers</li>
+          </ol>
+        </nav>
+        <div class="topbar-actions">
+          <button class="notify" type="button" aria-label="Notifications, 3 unread">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <span class="notify-count" aria-hidden="true">3</span>
+          </button>
+          <div class="topbar-user">
+            <span class="avatar" aria-hidden="true">AK</span>
+            <div>
+              <strong>Amara Kingsley</strong>
+              <span>Operations Manager</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="main-content">
+
+        <div class="page-toolbar">
+          <section class="page-header" aria-labelledby="page-title">
+            <h1 id="page-title">Customers</h1>
+            <p>Manage the people who book rides and send parcels with RideNova.</p>
+          </section>
+          <div class="page-actions">
+            <button class="btn btn-primary" type="button" title="Add a new customer">
+              + Add customer
+            </button>
+          </div>
+        </div>
+
+        <section aria-labelledby="stats-title">
+          <h2 id="stats-title" class="visually-hidden">Customer statistics</h2>
+          <div class="mini-stats">
+            <article class="card mini-stat">
+              <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
+              <div class="mini-stat-body">
+                <p class="mini-stat-value">1,284</p>
+                <p class="mini-stat-label">Total customers</p>
+              </div>
+            </article>
+            <article class="card mini-stat">
+              <span class="stat-icon stat-icon--green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></span>
+              <div class="mini-stat-body">
+                <p class="mini-stat-value">1,150</p>
+                <p class="mini-stat-label">Active</p>
+              </div>
+            </article>
+            <article class="card mini-stat">
+              <span class="stat-icon stat-icon--blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg></span>
+              <div class="mini-stat-body">
+                <p class="mini-stat-value">96</p>
+                <p class="mini-stat-label">New this month</p>
+              </div>
+            </article>
+            <article class="card mini-stat">
+              <span class="stat-icon stat-icon--navy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></span>
+              <div class="mini-stat-body">
+                <p class="mini-stat-value">4.8</p>
+                <p class="mini-stat-label">Average rating</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="card list-card" aria-labelledby="table-title">
+          <div class="section-head">
+            <h2 id="table-title">Customer list</h2>
+            <span>Showing 1 to 8 of 1,284</span>
+          </div>
+
+          <form class="filter-bar" role="search" action="customers.html" method="get" onsubmit="return false">
+            <div class="search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <label class="visually-hidden" for="customer-search">Search customers</label>
+              <input class="field-input" id="customer-search" name="q" type="search" placeholder="Search by name, email or phone">
+            </div>
+            <label class="visually-hidden" for="customer-status">Filter by status</label>
+            <select class="filter-select" id="customer-status" name="status">
+              <option>All statuses</option>
+              <option>Active</option>
+              <option>Inactive</option>
+              <option>Suspended</option>
+            </select>
+          </form>
+
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="customers-caption">
+            <table class="data-table">
+              <caption id="customers-caption" class="visually-hidden">Customer accounts with name, email, phone, city, rides, joined date, status and actions</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Customer</th>
+                  <th scope="col">Phone</th>
+                  <th scope="col">City</th>
+                  <th scope="col">Rides</th>
+                  <th scope="col">Joined</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="cell-person">
+                      <span class="avatar" aria-hidden="true">DO</span>
+                      <div><strong>Daniel Osei</strong><small>daniel.osei@mail.com</small></div>
+                    </div>
+                  </td>
+                  <td class="cell-nowrap">+233 24 555 0142</td>
+                  <td>Accra</td>
+                  <td class="cell-nowrap">48</td>
+                  <td class="cell-nowrap">12 Jan 2025</td>
+                  <td><span class="badge badge-success">Active</span></td>
+                  <td>
+                    <div class="cell-actions">
+                      <button class="btn btn-sm btn-view" type="button" title="View customer details">View</button>
+                      <button class="btn btn-sm btn-edit" type="button" title="Edit customer">Edit</button>
+                      <button class="btn btn-sm btn-danger" type="button" title="Delete customer">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="cell-person">
+                      <span class="avatar" aria-hidden="true">PR</span>
+                      <div><strong>Priya Raman</strong><small>priya.raman@mail.com</small></div>
+                    </div>
+                  </td>
+                  <td class="cell-nowrap">+91 98100 22461</td>
+                  <td>Mumbai</td>
+                  <td class="cell-nowrap">31</td>
+                  <td class="cell-nowrap">03 Feb 2025</td>
+                  <td><span class="badge badge-success">Active</span></td>
+                  <td>
+                    <div class="cell-actions">
+                      <button class="btn btn-sm btn-view" type="button" title="View customer details">View</button>
+                      <button class="btn btn-sm btn-edit" type="button" title="Edit customer">Edit</button>
+                      <button class="btn btn-sm btn-danger" type="button" title="Delete customer">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="cell-person">
+                      <span class="avatar" aria-hidden="true">TL</span>
+                      <div><strong>Tomas Lindqvist</strong><small>tomas.l@mail.com</small></div>
+                    </div>
+                  </td>
+                  <td class="cell-nowrap">+46 70 123 4567</td>
+                  <td>Stockholm</td>
+                  <td class="cell-nowrap">7</td>
+                  <td class="cell-nowrap">19 Mar 2025</td>
+                  <td><span class="badge badge-pending">Inactive</span></td>
+                  <td>
+                    <div class="cell-actions">
+                      <button class="btn btn-sm btn-view" type="button" title="View customer details">View</button>
+                      <button class="btn btn-sm btn-edit" type="button" title="Edit customer">Edit</button>
+                      <button class="btn btn-sm btn-danger" type="button" title="Delete customer">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="cell-person">
+                      <span class="avatar" aria-hidden="true">GA</span>
+                      <div><strong>Grace Adeyemi</strong><small>grace.a@mail.com</small></div>
+                    </div>
+                  </td>
+                  <td class="cell-nowrap">+234 803 555 0198</td>
+                  <td>Lagos</td>
+                  <td class="cell-nowrap">22</td>
+                  <td class="cell-nowrap">28 Apr 2025</td>
+                  <td><span class="badge badge-success">Active</span></td>
+                  <td>
+                    <div class="cell-actions">
+                      <button class="btn btn-sm btn-view" type="button" title="View customer details">View</button>
+                      <button class="btn btn-sm btn-edit" type="button" title="Edit customer">Edit</button>
+                      <button class="btn btn-sm btn-danger" type="button" title="Delete customer">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="cell-person">
+                      <span class="avatar" aria-hidden="true">MB</span>
+                      <div><strong>Marco Bianchi</strong><small>marco.b@mail.com</small></div>
+                    </div>
+                  </td>
+                  <td class="cell-nowrap">+39 333 555 0120</td>
+                  <td>Milan</td>
+                  <td class="cell-nowrap">15</td>
+                  <td class="cell-nowrap">11 May 2025</td>
+                  <td><span class="badge badge-cancel">Suspended</span></td>
+                  <td>
+                    <div class="cell-actions">
+                      <button class="btn btn-sm btn-view" type="button" title="View customer details">View</button>
+                      <button class="btn btn-sm btn-edit" type="button" title="Edit customer">Edit</button>
+                      <button class="btn btn-sm btn-danger" type="button" title="Delete customer">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="cell-person">
+                      <span class="avatar" aria-hidden="true">HC</span>
+                      <div><strong>Hannah Clarke</strong><small>hannah.c@mail.com</small></div>
+                    </div>
+                  </td>
+                  <td class="cell-nowrap">+44 7700 900142</td>
+                  <td>Manchester</td>
+                  <td class="cell-nowrap">39</td>
+                  <td class="cell-nowrap">06 Jun 2025</td>
+                  <td><span class="badge badge-success">Active</span></td>
+                  <td>
+                    <div class="cell-actions">
+                      <button class="btn btn-sm btn-view" type="button" title="View customer details">View</button>
+                      <button class="btn btn-sm btn-edit" type="button" title="Edit customer">Edit</button>
+                      <button class="btn btn-sm btn-danger" type="button" title="Delete customer">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="cell-person">
+                      <span class="avatar" aria-hidden="true">IY</span>
+                      <div><strong>Ibrahim Yusuf</strong><small>ibrahim.y@mail.com</small></div>
+                    </div>
+                  </td>
+                  <td class="cell-nowrap">+971 50 555 0187</td>
+                  <td>Dubai</td>
+                  <td class="cell-nowrap">12</td>
+                  <td class="cell-nowrap">21 Jun 2025</td>
+                  <td><span class="badge badge-success">Active</span></td>
+                  <td>
+                    <div class="cell-actions">
+                      <button class="btn btn-sm btn-view" type="button" title="View customer details">View</button>
+                      <button class="btn btn-sm btn-edit" type="button" title="Edit customer">Edit</button>
+                      <button class="btn btn-sm btn-danger" type="button" title="Delete customer">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="cell-person">
+                      <span class="avatar" aria-hidden="true">SR</span>
+                      <div><strong>Sofia Rossi</strong><small>sofia.rossi@mail.com</small></div>
+                    </div>
+                  </td>
+                  <td class="cell-nowrap">+39 348 555 0176</td>
+                  <td>Rome</td>
+                  <td class="cell-nowrap">64</td>
+                  <td class="cell-nowrap">14 Jul 2025</td>
+                  <td><span class="badge badge-success">Active</span></td>
+                  <td>
+                    <div class="cell-actions">
+                      <button class="btn btn-sm btn-view" type="button" title="View customer details">View</button>
+                      <button class="btn btn-sm btn-edit" type="button" title="Edit customer">Edit</button>
+                      <button class="btn btn-sm btn-danger" type="button" title="Delete customer">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="cell-person">
+                      <span class="avatar" aria-hidden="true">NP</span>
+                      <div><strong>Noah Patel</strong><small>noah.patel@mail.com</small></div>
+                    </div>
+                  </td>
+                  <td class="cell-nowrap">+1 415 555 0133</td>
+                  <td>San Francisco</td>
+                  <td class="cell-nowrap">9</td>
+                  <td class="cell-nowrap">02 Jul 2025</td>
+                  <td><span class="badge badge-pending">Inactive</span></td>
+                  <td>
+                    <div class="cell-actions">
+                      <button class="btn btn-sm btn-view" type="button" title="View customer details">View</button>
+                      <button class="btn btn-sm btn-edit" type="button" title="Edit customer">Edit</button>
+                      <button class="btn btn-sm btn-danger" type="button" title="Delete customer">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <span>Page 1 of 161</span>
+            <nav class="pagination" aria-label="Customer list pages">
+              <a class="page-link" href="#" aria-disabled="true">Previous</a>
+              <a class="page-link" href="customers.html" aria-current="page">1</a>
+              <a class="page-link" href="#">2</a>
+              <a class="page-link" href="#">3</a>
+              <a class="page-link" href="#">Next</a>
+            </nav>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>
