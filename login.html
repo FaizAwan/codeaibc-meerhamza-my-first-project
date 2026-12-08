@@ -120,9 +120,10 @@
           Demo mode: any details open the dashboard. No real authentication is performed.
         </p>
 
-        <!-- Frontend-only demo form. Submits with POST to the local dashboard.html.
-             No server, API or database request is made by this page. -->
-        <form class="login-form" id="login-form" action="dashboard.html" method="post">
+        <!-- Frontend-only demo form. Uses GET to the local dashboard.html page.
+             No server, API or database request is made, and the password is never
+             placed in the URL because it is not submitted to any server. -->
+        <form class="login-form" id="login-form" action="dashboard.html" method="get">
 
           <div class="field">
             <label class="field-label" for="email">Email address</label>
