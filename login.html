@@ -4,13 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Primary SEO -->
   <title>RideNova Login | Bike Delivery Management Software</title>
   <meta name="description" content="Log in to RideNova, the bike delivery management platform for ride booking and parcel delivery dashboards.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://example.com/login.html">
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RideNova">
   <meta property="og:title" content="RideNova Login | Bike Delivery Management Software">
@@ -18,13 +16,11 @@
   <meta property="og:url" content="https://example.com/login.html">
   <meta property="og:image" content="https://example.com/images/ridenova-og.png">
 
-  <!-- Twitter card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="RideNova Login">
   <meta name="twitter:description" content="Bike delivery management for ride booking and parcel delivery.">
   <meta name="twitter:image" content="https://example.com/images/ridenova-og.png">
 
-  <!-- Schema.org JSON-LD (declarative data only, no executable script) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -51,73 +47,86 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap">
 
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/login.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body>
+<body class="dreamy-login">
 
   <a class="skip-link" href="#login-form">Skip to login form</a>
 
+  <!-- Decorative dreamy background (purely visual, hidden from screen readers) -->
+  <div class="dream-bg" aria-hidden="true">
+    <span class="glow glow--lavender"></span>
+    <span class="glow glow--pink"></span>
+    <span class="glow glow--sky"></span>
+
+    <span class="cloud cloud--1"></span>
+    <span class="cloud cloud--2"></span>
+    <span class="cloud cloud--3"></span>
+    <span class="cloud cloud--4"></span>
+
+    <span class="star star--1">✦</span>
+    <span class="star star--2">✦</span>
+    <span class="star star--3">✧</span>
+    <span class="star star--4">✦</span>
+    <span class="star star--5">✧</span>
+    <span class="star star--6">✦</span>
+
+    <span class="sparkle sparkle--1"></span>
+    <span class="sparkle sparkle--2"></span>
+    <span class="sparkle sparkle--3"></span>
+  </div>
+
   <div class="login-page">
 
-    <!-- Brand visual panel (decorative) -->
-    <aside class="login-visual" aria-label="RideNova introduction">
-
-      <div class="brand">
-        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-          <circle cx="24" cy="24" r="20" fill="none" stroke="#5cc2f2" stroke-width="4"/>
-          <circle cx="24" cy="24" r="6" fill="#ffffff"/>
-          <path d="M24 4v8M24 36v8M4 24h8M36 24h8" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-          <path d="M37 11l-4 4" stroke="#5cc2f2" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-        <span class="brand-name">Ride<span>Nova</span></span>
-      </div>
-
-      <div class="login-visual-copy">
-        <h2>Ride smarter. Deliver faster.</h2>
-        <p>One dashboard for ride booking, rider operations and parcel delivery tracking.</p>
-      </div>
-
-      <!-- CSS-drawn bike delivery scene -->
-      <div class="scene" aria-hidden="true">
-        <div class="speed-lines"></div>
-        <div class="scene-road"></div>
-        <div class="bike">
-          <span class="bike-wheel bike-wheel--rear"></span>
-          <span class="bike-wheel bike-wheel--front"></span>
-          <span class="bike-frame bike-frame--seat"></span>
-          <span class="bike-frame bike-frame--down"></span>
-          <span class="bike-frame bike-frame--fork"></span>
-          <span class="bike-frame bike-frame--handle"></span>
-        </div>
-        <div class="rider">
-          <span class="rider-head"></span>
-          <span class="rider-body"></span>
-        </div>
-        <div class="parcel"></div>
-      </div>
-
-      <div class="login-chips">
-        <span class="login-chip">Live rider tracking</span>
-        <span class="login-chip">Fare management</span>
-        <span class="login-chip">Parcel status</span>
-      </div>
-    </aside>
-
-    <!-- Login form panel -->
     <main class="login-panel" id="main">
       <section class="login-card" aria-labelledby="login-title">
 
-        <header class="login-card-header">
+        <!-- Brand -->
+        <header class="login-brand">
+          <div class="brand brand--center">
+            <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <circle cx="24" cy="24" r="20" fill="none" stroke="#a78bfa" stroke-width="4"/>
+              <circle cx="24" cy="24" r="6" fill="#ffffff"/>
+              <path d="M24 4v8M24 36v8M4 24h8M36 24h8" stroke="#c4b5fd" stroke-width="3" stroke-linecap="round"/>
+              <path d="M37 11l-4 4" stroke="#f9a8d4" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-name">Ride<span>Nova</span></span>
+          </div>
           <span class="demo-badge">Demo Admin Login</span>
-          <h1 id="login-title">Welcome back</h1>
-          <p>Log in to manage bike ride bookings and parcel deliveries.</p>
         </header>
 
-        <!-- Demo notice: no real authentication is performed -->
+        <!-- Cute bike delivery illustration (CSS drawn) -->
+        <div class="cute-scene" aria-hidden="true">
+          <span class="scene-cloud"></span>
+          <span class="scene-heart scene-heart--1">♥</span>
+          <span class="scene-heart scene-heart--2">♥</span>
+          <div class="cute-bike">
+            <span class="cb-wheel cb-wheel--rear"></span>
+            <span class="cb-wheel cb-wheel--front"></span>
+            <span class="cb-frame cb-frame--seat"></span>
+            <span class="cb-frame cb-frame--down"></span>
+            <span class="cb-frame cb-frame--fork"></span>
+            <span class="cb-frame cb-frame--bar"></span>
+            <span class="cb-rider">
+              <span class="cb-head"></span>
+              <span class="cb-body"></span>
+            </span>
+            <span class="cb-parcel"><span class="cb-ribbon"></span></span>
+          </div>
+          <span class="scene-ground"></span>
+        </div>
+
+        <!-- Welcome text -->
+        <div class="login-welcome">
+          <h1 id="login-title">Welcome Back! 💜</h1>
+          <p>Your rides and deliveries are just one click away.</p>
+        </div>
+
+        <!-- Demo note: no real authentication is performed -->
         <p class="demo-notice" role="note">
           Demo mode: any details open the dashboard. No real authentication is performed.
         </p>
@@ -127,57 +136,63 @@
           <span aria-hidden="true">🐾</span> Admin credentials are pre-filled for easy access.
         </p>
 
-        <!-- Frontend-only demo form. Uses GET to the local dashboard.html page.
-             No server, API or database request is made, and the password is never
-             placed in the URL because it is not submitted to any server. -->
+        <!-- Frontend-only demo form: GET to the local dashboard.html page.
+             No server, API or database request is made. -->
         <form class="login-form" id="login-form" action="dashboard.html" method="get">
 
           <div class="field">
             <label class="field-label" for="username">Username</label>
-            <input
-              class="field-input"
-              id="username"
-              name="username"
-              type="text"
-              autocomplete="username"
-              value="admin"
-              required
-              aria-describedby="username-error">
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg>
+              <input
+                class="field-input"
+                id="username"
+                name="username"
+                type="text"
+                autocomplete="username"
+                value="admin"
+                required
+                aria-describedby="username-error">
+            </div>
             <p class="field-error" id="username-error">Please enter a username.</p>
           </div>
 
           <div class="field">
             <label class="field-label" for="password">Password</label>
-            <input
-              class="field-input"
-              id="password"
-              name="password"
-              type="password"
-              autocomplete="current-password"
-              value="admin"
-              required
-              aria-describedby="password-error">
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              <input
+                class="field-input"
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                value="admin"
+                required
+                aria-describedby="password-error">
+            </div>
             <p class="field-error" id="password-error">Please enter your password.</p>
           </div>
 
           <div class="login-options">
             <label class="check">
               <input type="checkbox" name="remember" value="yes">
-              <span>Remember me</span>
+              <span>Remember Me</span>
             </label>
-            <a class="forgot-link" href="#forgot-password">Forgot password?</a>
+            <a class="forgot-link" href="#forgot-password">Forgot Password?</a>
           </div>
 
-          <!-- Shown when the "Forgot password?" link is used (no extra page) -->
+          <!-- Shown when the "Forgot Password?" link is used (no extra page) -->
           <div class="coming-soon" id="forgot-password" role="status">
             Password reset is coming soon. Please contact your RideNova administrator for now.
           </div>
 
-          <button class="btn btn-primary login-submit" type="submit">
-            <span>Log in to dashboard</span>
+          <button class="btn login-submit" type="submit">
+            <span>Let's Go! ✨</span>
           </button>
         </form>
 
+        <p class="cute-footer">Ready for a lovely ride? 🚲</p>
         <p class="login-footer-note">Need access? Ask your RideNova administrator.</p>
       </section>
     </main>

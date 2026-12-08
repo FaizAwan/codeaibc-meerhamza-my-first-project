@@ -1,503 +1,779 @@
 /* =========================================================
-   Login page styles (premium pastel theme)
-   Split layout: brand visual panel + form card.
+   Login page styles: dreamy pastel glassmorphism theme.
+   Lavender, baby pink, sky blue and cream white.
    Depends on css/base.css for tokens and shared components.
+   Pure CSS: no JavaScript, no external frameworks.
    ========================================================= */
 
-/* ---------- Page layout ---------- */
-.login-page {
+/* ---------- Local palette ---------- */
+:root {
+  --dream-lavender: #c4b5fd;
+  --dream-lavender-deep: #8b5cf6;
+  --dream-violet: #7c3aed;
+  --dream-pink: #fbcfe8;
+  --dream-pink-deep: #f472b6;
+  --dream-sky: #bae6fd;
+  --dream-sky-deep: #38bdf8;
+  --dream-cream: #fffbf5;
+  --dream-ink: #3b2a63;
+  --dream-muted: #7a6a9c;
+}
+
+/* ---------- Page base ---------- */
+.dreamy-login {
   min-height: 100vh;
-  display: grid;
-  grid-template-columns: 1fr;
-}
-
-/* ---------- Visual (brand) panel ---------- */
-.login-visual {
+  min-height: 100dvh;
+  margin: 0;
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space-6);
-  padding: var(--space-6);
-  color: var(--color-white);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--dream-ink);
   background:
-    radial-gradient(circle at 90% 10%, rgba(127, 208, 255, 0.45), transparent 42%),
-    radial-gradient(circle at 10% 90%, rgba(139, 92, 246, 0.55), transparent 48%),
-    linear-gradient(160deg, var(--color-navy-900) 0%, var(--color-royal-600) 60%, var(--color-purple-600) 100%);
-  overflow: hidden;
-  isolation: isolate;
+    radial-gradient(circle at 15% 20%, rgba(251, 207, 232, 0.9), transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(186, 230, 253, 0.95), transparent 45%),
+    radial-gradient(circle at 50% 100%, rgba(196, 181, 253, 0.9), transparent 55%),
+    linear-gradient(160deg, #f5f0ff 0%, #fde8f3 45%, #e2f1ff 100%);
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
-/* Brand row */
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.brand-mark {
-  width: 42px;
-  height: 42px;
-  flex: none;
-  filter: drop-shadow(0 6px 14px rgba(63, 180, 255, 0.5));
-}
-
-.brand-name {
-  font-size: var(--text-xl);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--color-white);
-}
-
-.brand-name span {
-  color: var(--color-sky-400);
-}
-
-.login-visual-copy {
+.login-page {
   position: relative;
   z-index: 2;
-  max-width: 30rem;
-}
-
-.login-visual-copy h2 {
-  font-size: var(--text-3xl);
-  color: var(--color-white);
-  margin-bottom: var(--space-3);
-}
-
-.login-visual-copy p {
-  color: #d7e3ff;
-  font-size: var(--text-lg);
-}
-
-/* ---------- CSS illustration: bike delivery scene ---------- */
-/* Fixed aspect ratio reserves space so the layout does not shift (CLS) */
-.scene {
-  position: relative;
-  width: 100%;
-  max-width: 34rem;
-  aspect-ratio: 16 / 10;
-  margin-top: auto;
-  z-index: 1;
-}
-
-/* Sky glow behind the scene */
-.scene::before {
-  content: "";
-  position: absolute;
-  left: 10%;
-  right: 10%;
-  top: 8%;
-  height: 40%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(127, 208, 255, 0.5), transparent 70%);
-  z-index: 0;
-}
-
-/* Road: a gradient strip along the bottom */
-.scene-road {
-  position: absolute;
-  left: -5%;
-  right: -5%;
-  bottom: 0;
-  height: 22%;
-  background: linear-gradient(180deg, #1b3fa3 0%, #071a4a 100%);
-  border-top: 3px solid var(--color-sky-400);
-  box-shadow: 0 -10px 30px -10px rgba(127, 208, 255, 0.6);
-  z-index: 1;
-}
-
-/* Dashed centre line */
-.scene-road::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 45%;
-  height: 4px;
-  background: repeating-linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.75) 0 18px,
-    transparent 18px 36px
-  );
-}
-
-/* Bicycle: built from two wheels, a frame and a rider body */
-.bike {
-  position: absolute;
-  left: 14%;
-  bottom: 18%;
-  width: 56%;
-  height: 46%;
-  z-index: 2;
-}
-
-.bike-wheel {
-  position: absolute;
-  bottom: 0;
-  width: 44%;
-  aspect-ratio: 1;
-  border: 6px solid var(--color-white);
-  border-radius: 50%;
-  box-shadow: 0 0 18px rgba(127, 208, 255, 0.35);
-}
-
-.bike-wheel::after {
-  content: "";
-  position: absolute;
-  inset: 30%;
-  border-radius: 50%;
-  background: var(--color-sky-400);
-}
-
-.bike-wheel--rear { left: 0; }
-.bike-wheel--front { right: 0; }
-
-/* Frame bars drawn with rotated bordered shapes */
-.bike-frame {
-  position: absolute;
-  height: 6px;
-  background: var(--color-sky-400);
-  border-radius: 3px;
-  transform-origin: left center;
-}
-
-.bike-frame--seat {
-  left: 18%;
-  bottom: 62%;
-  width: 36%;
-  transform: rotate(-22deg);
-}
-
-.bike-frame--down {
-  left: 18%;
-  bottom: 22%;
-  width: 62%;
-  transform: rotate(-16deg);
-}
-
-.bike-frame--fork {
-  left: 74%;
-  bottom: 22%;
-  width: 30%;
-  height: 5px;
-  transform: rotate(-72deg);
-  transform-origin: left bottom;
-}
-
-.bike-frame--handle {
-  left: 74%;
-  bottom: 72%;
-  width: 16%;
-  height: 5px;
-  background: var(--color-white);
-}
-
-/* Rider body: head and torso */
-.rider {
-  position: absolute;
-  left: 40%;
-  bottom: 56%;
-  width: 22%;
-  height: 40%;
-  z-index: 3;
-}
-
-.rider-head {
-  position: absolute;
-  top: 0;
-  left: 32%;
-  width: 34%;
-  aspect-ratio: 1;
-  background: #f4c9a5;
-  border-radius: 50%;
-}
-
-.rider-body {
-  position: absolute;
-  top: 34%;
-  left: 18%;
-  width: 60%;
-  height: 58%;
-  background: var(--gradient-accent);
-  border-radius: 40% 40% 12% 12%;
-  transform: rotate(-12deg);
-  box-shadow: var(--shadow-purple);
-}
-
-/* Parcel box strapped to the rear */
-.parcel {
-  position: absolute;
-  left: 4%;
-  bottom: 48%;
-  width: 16%;
-  aspect-ratio: 1;
-  background: linear-gradient(145deg, #ffd58a, #e5a54a);
-  border-radius: 6px;
-  box-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.12), 0 10px 20px -8px rgba(0, 0, 0, 0.4);
-  z-index: 4;
-}
-
-/* Parcel tape stripe */
-.parcel::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 44%;
-  width: 12%;
-  background: rgba(255, 255, 255, 0.5);
-}
-
-/* Floating speed lines */
-.speed-lines {
-  position: absolute;
-  left: 2%;
-  top: 40%;
-  width: 14%;
-  height: 26%;
-  z-index: 2;
-  background:
-    linear-gradient(var(--color-sky-400), var(--color-sky-400)) 0 0 / 100% 3px no-repeat,
-    linear-gradient(var(--color-sky-400), var(--color-sky-400)) 0 50% / 70% 3px no-repeat,
-    linear-gradient(var(--color-sky-400), var(--color-sky-400)) 0 100% / 90% 3px no-repeat;
-  border-radius: 3px;
-  opacity: 0.8;
-}
-
-/* Tagline chips shown under the illustration */
-.login-chips {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.login-chip {
-  padding: 8px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: var(--radius-pill);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: #eaf2ff;
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  transition: background-color var(--duration-fast) ease, transform var(--duration-fast) var(--ease-out);
-}
-
-.login-chip:hover {
-  background: rgba(255, 255, 255, 0.2);
-  transform: translateY(-2px);
-}
-
-/* ---------- Form panel ---------- */
-.login-panel {
+  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: var(--space-6) var(--space-4);
-  background:
-    radial-gradient(circle at 100% 0%, rgba(127, 208, 255, 0.25), transparent 45%),
-    var(--color-canvas);
+}
+
+/* ---------- Dreamy background layer ---------- */
+.dream-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Soft glowing circles */
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.75;
+  animation: glow-float 14s ease-in-out infinite;
+}
+
+.glow--lavender {
+  width: 340px;
+  height: 340px;
+  top: -80px;
+  left: -90px;
+  background: radial-gradient(circle, rgba(196, 181, 253, 0.9), transparent 70%);
+}
+
+.glow--pink {
+  width: 300px;
+  height: 300px;
+  bottom: -60px;
+  right: -80px;
+  background: radial-gradient(circle, rgba(251, 207, 232, 0.95), transparent 70%);
+  animation-delay: -5s;
+}
+
+.glow--sky {
+  width: 260px;
+  height: 260px;
+  top: 40%;
+  right: 10%;
+  background: radial-gradient(circle, rgba(186, 230, 253, 0.9), transparent 70%);
+  animation-delay: -9s;
+}
+
+@keyframes glow-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(24px, -18px) scale(1.06); }
+}
+
+/* Fluffy CSS clouds: a body plus soft puffs via pseudo-elements */
+.cloud {
+  position: absolute;
+  width: 150px;
+  height: 46px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.25);
+  opacity: 0.9;
+  animation: cloud-drift 38s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 50%;
+}
+
+.cloud::before {
+  width: 62px;
+  height: 62px;
+  top: -30px;
+  left: 22px;
+}
+
+.cloud::after {
+  width: 84px;
+  height: 84px;
+  top: -44px;
+  right: 16px;
+}
+
+.cloud--1 { top: 12%; left: -170px; transform: scale(1); animation-duration: 42s; }
+.cloud--2 { top: 62%; left: -200px; transform: scale(0.75); animation-duration: 55s; animation-delay: -18s; }
+.cloud--3 { top: 28%; left: -160px; transform: scale(0.6); animation-duration: 48s; animation-delay: -30s; opacity: 0.7; }
+.cloud--4 { top: 80%; left: -140px; transform: scale(0.9); animation-duration: 60s; animation-delay: -6s; opacity: 0.8; }
+
+@keyframes cloud-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100vw + 360px)); }
+}
+
+/* Twinkling stars */
+.star {
+  position: absolute;
+  color: #ffffff;
+  font-size: 18px;
+  text-shadow: 0 0 10px rgba(196, 181, 253, 0.9), 0 0 18px rgba(251, 207, 232, 0.8);
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+
+.star--1 { top: 10%; left: 12%; font-size: 20px; }
+.star--2 { top: 22%; right: 14%; font-size: 14px; animation-delay: -1s; }
+.star--3 { top: 58%; left: 8%; font-size: 16px; animation-delay: -2s; }
+.star--4 { top: 75%; right: 9%; font-size: 22px; animation-delay: -0.5s; }
+.star--5 { top: 40%; left: 44%; font-size: 12px; animation-delay: -2.6s; }
+.star--6 { top: 88%; left: 30%; font-size: 15px; animation-delay: -1.6s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.85) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.1) rotate(12deg); }
+}
+
+/* Small sparkle dots */
+.sparkle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 12px 3px rgba(251, 207, 232, 0.9);
+  animation: twinkle 4.2s ease-in-out infinite;
+}
+
+.sparkle--1 { top: 34%; left: 22%; }
+.sparkle--2 { top: 16%; left: 60%; width: 6px; height: 6px; animation-delay: -1.4s; }
+.sparkle--3 { top: 68%; right: 26%; width: 7px; height: 7px; animation-delay: -2.8s; }
+
+/* ---------- Glassmorphism login card ---------- */
+.login-panel {
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
 
 .login-card {
+  position: relative;
   width: 100%;
-  max-width: 26rem;
-  padding: var(--space-7) var(--space-6);
-  background: var(--color-white);
-  border: 1px solid #e3eafa;
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-lg);
-  transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) ease;
+  max-width: 420px;
+  padding: var(--space-7) var(--space-6) var(--space-6);
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 36px;
+  box-shadow:
+    0 24px 60px -18px rgba(139, 92, 246, 0.35),
+    0 10px 30px -12px rgba(244, 114, 182, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 400ms ease;
 }
 
 .login-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 24px 50px -16px rgba(31, 79, 209, 0.35);
+  transform: translateY(-6px);
+  box-shadow:
+    0 34px 70px -18px rgba(139, 92, 246, 0.45),
+    0 16px 40px -14px rgba(244, 114, 182, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
-.login-card-header {
-  margin-bottom: var(--space-6);
+/* Brand block */
+.login-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
 }
 
-.login-card-header h1 {
-  font-size: var(--text-2xl);
-  margin-bottom: var(--space-2);
-  background: linear-gradient(120deg, var(--color-navy-800), var(--color-royal-600) 60%, var(--color-purple-600));
+.brand--center {
+  justify-content: center;
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  filter: drop-shadow(0 6px 12px rgba(167, 139, 250, 0.45));
+  animation: spin-slow 16s linear infinite;
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+.brand-name {
+  font-family: "Fredoka", "Inter", system-ui, sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--dream-ink);
+  letter-spacing: 0.01em;
+}
+
+.brand-name span {
+  background: linear-gradient(120deg, var(--dream-lavender-deep), var(--dream-pink-deep));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.login-card-header p {
-  color: var(--color-text-muted);
-}
-
-/* Demo label above the heading (pastel pill) */
+/* Pastel pill label */
 .demo-badge {
   display: inline-flex;
   align-items: center;
-  margin-bottom: var(--space-3);
-  padding: 5px 12px;
+  padding: 6px 14px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, #f1e9ff, #dbeeff);
-  border: 1px solid #d9cbff;
-  color: var(--color-purple-700);
-  font-size: var(--text-xs);
+  background: linear-gradient(135deg, #ede9fe, #fce7f3);
+  border: 1px solid #f5d0fe;
+  color: var(--dream-violet);
+  font-size: 0.72rem;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-/* Demo notice (frontend-only, no real authentication) */
+/* Cute CSS bike delivery illustration */
+.cute-scene {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  height: 130px;
+  margin: 0 auto var(--space-3);
+}
+
+.scene-cloud {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  width: 70px;
+  height: 22px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 6px 16px -6px rgba(139, 92, 246, 0.3);
+  animation: cloud-bob 6s ease-in-out infinite;
+}
+
+.scene-cloud::before,
+.scene-cloud::after {
+  content: "";
+  position: absolute;
+  background: #ffffff;
+  border-radius: 50%;
+}
+
+.scene-cloud::before { width: 28px; height: 28px; top: -14px; left: 10px; }
+.scene-cloud::after { width: 36px; height: 36px; top: -20px; right: 8px; }
+
+@keyframes cloud-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.scene-heart {
+  position: absolute;
+  color: var(--dream-pink-deep);
+  font-size: 16px;
+  animation: float-heart 3.4s ease-in-out infinite;
+}
+
+.scene-heart--1 { top: 10px; left: 26px; }
+.scene-heart--2 { top: 40px; left: 4px; font-size: 12px; animation-delay: -1.2s; }
+
+@keyframes float-heart {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.7; }
+  50% { transform: translateY(-8px) scale(1.15); opacity: 1; }
+}
+
+.scene-ground {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 6px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(139, 92, 246, 0.28), transparent 70%);
+}
+
+/* Bike built from styled shapes */
+.cute-bike {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  width: 200px;
+  height: 92px;
+  transform: translateX(-50%);
+  animation: bike-bounce 2.2s ease-in-out infinite;
+}
+
+@keyframes bike-bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-4px); }
+}
+
+.cb-wheel {
+  position: absolute;
+  bottom: 0;
+  width: 42px;
+  height: 42px;
+  border: 5px solid #a78bfa;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 3px #f5f0ff;
+  animation: wheel-spin 1.4s linear infinite;
+}
+
+.cb-wheel::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 2px dashed #bae6fd;
+}
+
+.cb-wheel--rear { left: 4px; }
+.cb-wheel--front { right: 4px; }
+
+@keyframes wheel-spin {
+  to { transform: rotate(360deg); }
+}
+
+.cb-frame {
+  position: absolute;
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #f9a8d4, #c4b5fd);
+  transform-origin: left center;
+}
+
+.cb-frame--seat { left: 60px; bottom: 56px; width: 40px; transform: rotate(-18deg); }
+.cb-frame--down { left: 42px; bottom: 26px; width: 88px; transform: rotate(-6deg); }
+.cb-frame--fork { left: 128px; bottom: 26px; width: 40px; height: 4px; transform: rotate(-64deg); transform-origin: left bottom; }
+.cb-frame--bar { left: 124px; bottom: 74px; width: 22px; height: 4px; background: #ffffff; }
+
+/* Cute rider */
+.cb-rider {
+  position: absolute;
+  left: 70px;
+  bottom: 40px;
+  width: 36px;
+  height: 56px;
+}
+
+.cb-head {
+  position: absolute;
+  top: 0;
+  left: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fcd9b6;
+  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.05);
+}
+
+.cb-head::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: -2px;
+  width: 26px;
+  height: 14px;
+  border-radius: 14px 14px 4px 4px;
+  background: linear-gradient(135deg, #f9a8d4, #c4b5fd);
+}
+
+.cb-body {
+  position: absolute;
+  top: 22px;
+  left: 4px;
+  width: 26px;
+  height: 30px;
+  border-radius: 14px 14px 8px 8px;
+  background: linear-gradient(160deg, #c4b5fd, #f9a8d4);
+  transform: rotate(-12deg);
+}
+
+/* Parcel box with a ribbon */
+.cb-parcel {
+  position: absolute;
+  left: 12px;
+  bottom: 58px;
+  width: 28px;
+  height: 24px;
+  border-radius: 6px;
+  background: linear-gradient(145deg, #fde68a, #fbbf77);
+  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.06), 0 6px 12px -6px rgba(139, 92, 246, 0.4);
+  animation: parcel-hop 2.2s ease-in-out infinite;
+}
+
+@keyframes parcel-hop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.cb-ribbon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 5px;
+  margin-left: -2.5px;
+  background: #f472b6;
+}
+
+/* ---------- Welcome text ---------- */
+.login-welcome {
+  text-align: center;
+  margin-bottom: var(--space-4);
+}
+
+.login-welcome h1 {
+  font-family: "Fredoka", "Inter", system-ui, sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: var(--space-2);
+  background: linear-gradient(120deg, var(--dream-violet) 0%, var(--dream-pink-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.login-welcome p {
+  color: var(--dream-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* ---------- Notices ---------- */
 .demo-notice {
   margin-bottom: var(--space-3);
   padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--color-sky-100), var(--color-purple-100));
-  border: 1px solid #d6e4ff;
-  font-size: var(--text-sm);
-  color: var(--color-navy-800);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(186, 230, 253, 0.6), rgba(237, 233, 254, 0.8));
+  border: 1px solid rgba(186, 230, 253, 0.9);
+  font-size: 0.82rem;
+  color: var(--dream-ink);
+  text-align: center;
 }
 
-/* Cute pastel note about pre-filled credentials */
 .cute-note {
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-4);
   padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, #fff0f6, #f3ecff);
-  border: 1px dashed #f5b8d6;
-  font-size: var(--text-sm);
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fff0f7, #f5f3ff);
+  border: 1.5px dashed #f9a8d4;
+  font-size: 0.85rem;
   font-weight: 600;
-  color: #7a2e5c;
+  color: #9d3f73;
+  text-align: center;
 }
 
-/* Form layout */
+/* ---------- Form ---------- */
 .login-form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-4);
 }
 
-/* Remember me row: checkbox and forgot link on one line */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--dream-ink);
+  padding-left: 6px;
+}
+
+.input-wrap {
+  position: relative;
+}
+
+/* Cute icon inside the input (left) */
+.input-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  color: var(--dream-lavender-deep);
+  pointer-events: none;
+  transition: color 240ms ease, transform 240ms ease;
+}
+
+/* Rounded pastel input */
+.dreamy-login .field-input {
+  min-height: 54px;
+  padding: 14px 18px 14px 48px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid #e9ddff;
+  border-radius: 999px;
+  color: var(--dream-ink);
+  font-size: 1rem;
+  box-shadow: 0 4px 14px -8px rgba(139, 92, 246, 0.3), inset 0 1px 2px rgba(139, 92, 246, 0.05);
+}
+
+.dreamy-login .field-input:hover {
+  border-color: #d8c4ff;
+}
+
+.dreamy-login .field-input:focus-visible {
+  border-color: var(--dream-lavender-deep);
+  box-shadow: 0 0 0 4px rgba(196, 181, 253, 0.45), 0 8px 20px -10px rgba(139, 92, 246, 0.5);
+}
+
+.input-wrap:focus-within .input-icon {
+  color: var(--dream-pink-deep);
+  transform: translateY(-50%) scale(1.12);
+}
+
+.dreamy-login .field-error {
+  padding-left: 6px;
+  font-size: 0.8rem;
+  color: #be185d;
+}
+
+/* Remember Me and Forgot Password row */
 .login-options {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
-.check {
-  display: inline-flex;
-  align-items: center;
   gap: var(--space-2);
-  cursor: pointer;
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--color-text);
+  padding: 0 6px;
 }
 
-.check input {
+.dreamy-login .check {
+  color: var(--dream-ink);
+  font-weight: 600;
+  font-size: 0.9rem;
+  gap: 8px;
+}
+
+.dreamy-login .check input {
+  accent-color: var(--dream-pink-deep);
   width: 18px;
   height: 18px;
-  margin: 0;
-  accent-color: var(--color-purple-600);
-  cursor: pointer;
 }
 
-.check input:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
-}
-
-.forgot-link {
-  font-size: var(--text-sm);
+.dreamy-login .forgot-link {
+  font-size: 0.9rem;
   font-weight: 700;
-  color: var(--color-purple-700);
+  color: var(--dream-violet);
+  border-radius: 6px;
+  transition: color 200ms ease, text-decoration-color 200ms ease;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
 }
 
-/* Full-width primary button, slightly more attractive */
-.login-submit {
-  width: 100%;
-  margin-top: var(--space-2);
-  min-height: 52px;
-  font-size: var(--text-base);
-  letter-spacing: 0.02em;
-  background: linear-gradient(135deg, #3fb4ff 0%, #1f4fd1 45%, #8b5cf6 100%);
-  box-shadow: 0 10px 24px -8px rgba(112, 68, 240, 0.55);
-}
-
-.login-submit:hover {
-  box-shadow: 0 16px 32px -10px rgba(112, 68, 240, 0.65);
-  filter: brightness(1.05);
+.dreamy-login .forgot-link:hover {
+  color: var(--dream-pink-deep);
+  text-decoration-color: currentColor;
 }
 
 /* "Coming soon" note for forgot password (no extra page) */
-.coming-soon {
-  display: none;
-  margin-top: var(--space-4);
+.dreamy-login .coming-soon {
+  margin-top: 0;
   padding: var(--space-3) var(--space-4);
-  background: linear-gradient(135deg, var(--color-sky-100), var(--color-purple-100));
-  border: 1px solid #d6e4ff;
-  border-radius: var(--radius-md);
-  font-size: var(--text-sm);
-  color: var(--color-navy-800);
-}
-
-.coming-soon:target {
-  display: block;
-}
-
-.login-footer-note {
-  margin-top: var(--space-6);
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(186, 230, 253, 0.6), rgba(237, 233, 254, 0.8));
+  border: 1px solid rgba(186, 230, 253, 0.9);
+  font-size: 0.85rem;
+  color: var(--dream-ink);
   text-align: center;
 }
 
-/* ---------- Responsive layout ---------- */
-
-/* Tablet landscape and up: side by side */
-@media (min-width: 900px) {
-  .login-page {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  }
-
-  .login-visual {
-    padding: var(--space-7);
-  }
-
-  .login-panel {
-    padding: var(--space-7);
-  }
+/* ---------- Pill gradient button ---------- */
+.dreamy-login .login-submit {
+  width: 100%;
+  min-height: 56px;
+  margin-top: var(--space-2);
+  padding: 14px 24px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #c4b5fd 0%, #d8b4fe 40%, #f9a8d4 100%);
+  color: #ffffff;
+  font-family: "Fredoka", "Inter", system-ui, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 2px rgba(124, 58, 237, 0.35);
+  box-shadow:
+    0 14px 28px -10px rgba(168, 85, 247, 0.55),
+    0 6px 14px -6px rgba(244, 114, 182, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 260ms ease, filter 260ms ease;
 }
 
-/* Mobile and small tablet: compact visual header above the form */
-@media (max-width: 899px) {
-  .login-visual {
-    gap: var(--space-4);
-    padding: var(--space-5) var(--space-4);
-  }
-
-  /* Hide the large illustration and chips on small screens */
-  .login-visual .scene,
-  .login-visual .login-chips,
-  .login-visual-copy p {
-    display: none;
-  }
-
-  .login-visual-copy h2 {
-    font-size: var(--text-xl);
-    margin-bottom: 0;
-  }
+.dreamy-login .login-submit:hover {
+  color: #ffffff;
+  transform: translateY(-3px) scale(1.02);
+  filter: brightness(1.05) saturate(1.1);
+  box-shadow:
+    0 20px 36px -12px rgba(168, 85, 247, 0.65),
+    0 10px 22px -8px rgba(244, 114, 182, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 
-@media (max-width: 380px) {
+.dreamy-login .login-submit:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.dreamy-login .login-submit:focus-visible {
+  outline: 3px solid var(--dream-lavender-deep);
+  outline-offset: 4px;
+}
+
+/* ---------- Footer text ---------- */
+.cute-footer {
+  margin-top: var(--space-5);
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--dream-violet);
+}
+
+.login-footer-note {
+  margin-top: var(--space-2);
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--dream-muted);
+}
+
+/* Skip link keeps working on the pastel page */
+.dreamy-login .skip-link {
+  background: linear-gradient(120deg, var(--dream-lavender-deep), var(--dream-pink-deep));
+}
+
+/* ---------- Responsive ---------- */
+
+/* Tablet and up: slightly larger card and scene */
+@media (min-width: 768px) {
   .login-card {
-    padding: var(--space-6) var(--space-4);
+    max-width: 460px;
+    padding: var(--space-7) var(--space-7) var(--space-6);
+  }
+
+  .login-welcome h1 {
+    font-size: 2.3rem;
+  }
+
+  .cute-scene {
+    max-width: 300px;
+    height: 150px;
+  }
+
+  .cute-bike {
+    transform: translateX(-50%) scale(1.1);
+    transform-origin: bottom center;
+  }
+
+  @keyframes bike-bounce {
+    0%, 100% { transform: translateX(-50%) scale(1.1) translateY(0); }
+    50% { transform: translateX(-50%) scale(1.1) translateY(-4px); }
+  }
+}
+
+/* Small phones (320px to 375px): compact card, no overflow */
+@media (max-width: 375px) {
+  .login-page {
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .login-card {
+    padding: var(--space-6) var(--space-4) var(--space-5);
+    border-radius: 28px;
+  }
+
+  .login-welcome h1 {
+    font-size: 1.7rem;
+  }
+
+  .cute-scene {
+    max-width: 220px;
+    height: 116px;
+  }
+
+  .cute-bike {
+    transform: translateX(-50%) scale(0.86);
+    transform-origin: bottom center;
+  }
+
+  @keyframes bike-bounce {
+    0%, 100% { transform: translateX(-50%) scale(0.86) translateY(0); }
+    50% { transform: translateX(-50%) scale(0.86) translateY(-4px); }
+  }
+
+  .dreamy-login .login-submit {
+    font-size: 1.05rem;
+    min-height: 52px;
+  }
+
+  .login-options {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Mobile phones with no horizontal scroll */
+@media (max-width: 480px) {
+  .cloud {
+    transform: scale(0.7);
+  }
+}
+
+/* Reduced motion: keep it calm and readable */
+@media (prefers-reduced-motion: reduce) {
+  .glow,
+  .cloud,
+  .star,
+  .sparkle,
+  .scene-cloud,
+  .scene-heart,
+  .cute-bike,
+  .cb-wheel,
+  .cb-parcel,
+  .brand-mark {
+    animation: none !important;
+  }
+
+  .login-card,
+  .dreamy-login .login-submit {
+    transition: none !important;
   }
 }
