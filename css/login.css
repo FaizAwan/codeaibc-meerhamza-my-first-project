@@ -1,5 +1,5 @@
 /* =========================================================
-   Login page styles
+   Login page styles (premium theme)
    Split layout: brand visual panel + form card.
    Depends on css/base.css for tokens and shared components.
    ========================================================= */
@@ -21,8 +21,9 @@
   padding: var(--space-6);
   color: var(--color-white);
   background:
-    radial-gradient(circle at 85% 15%, rgba(92, 194, 242, 0.25), transparent 45%),
-    linear-gradient(160deg, var(--color-navy-900) 0%, var(--color-navy-700) 100%);
+    radial-gradient(circle at 90% 10%, rgba(127, 208, 255, 0.45), transparent 42%),
+    radial-gradient(circle at 10% 90%, rgba(139, 92, 246, 0.55), transparent 48%),
+    linear-gradient(160deg, var(--color-navy-900) 0%, var(--color-royal-600) 60%, var(--color-purple-600) 100%);
   overflow: hidden;
   isolation: isolate;
 }
@@ -35,9 +36,10 @@
 }
 
 .brand-mark {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   flex: none;
+  filter: drop-shadow(0 6px 14px rgba(63, 180, 255, 0.5));
 }
 
 .brand-name {
@@ -64,7 +66,7 @@
 }
 
 .login-visual-copy p {
-  color: #c7d8ea;
+  color: #d7e3ff;
   font-size: var(--text-lg);
 }
 
@@ -88,7 +90,7 @@
   top: 8%;
   height: 40%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(92, 194, 242, 0.35), transparent 70%);
+  background: radial-gradient(circle, rgba(127, 208, 255, 0.5), transparent 70%);
   z-index: 0;
 }
 
@@ -99,8 +101,9 @@
   right: -5%;
   bottom: 0;
   height: 22%;
-  background: linear-gradient(180deg, #24466c 0%, #142d4d 100%);
+  background: linear-gradient(180deg, #1b3fa3 0%, #071a4a 100%);
   border-top: 3px solid var(--color-sky-400);
+  box-shadow: 0 -10px 30px -10px rgba(127, 208, 255, 0.6);
   z-index: 1;
 }
 
@@ -114,7 +117,7 @@
   height: 4px;
   background: repeating-linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.7) 0 18px,
+    rgba(255, 255, 255, 0.75) 0 18px,
     transparent 18px 36px
   );
 }
@@ -136,6 +139,7 @@
   aspect-ratio: 1;
   border: 6px solid var(--color-white);
   border-radius: 50%;
+  box-shadow: 0 0 18px rgba(127, 208, 255, 0.35);
 }
 
 .bike-wheel::after {
@@ -215,9 +219,10 @@
   left: 18%;
   width: 60%;
   height: 58%;
-  background: var(--color-sky-500);
+  background: var(--gradient-accent);
   border-radius: 40% 40% 12% 12%;
   transform: rotate(-12deg);
+  box-shadow: var(--shadow-purple);
 }
 
 /* Parcel box strapped to the rear */
@@ -227,9 +232,9 @@
   bottom: 48%;
   width: 16%;
   aspect-ratio: 1;
-  background: linear-gradient(145deg, #e9b872, #c58b3c);
+  background: linear-gradient(145deg, #ffd58a, #e5a54a);
   border-radius: 6px;
-  box-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.12);
+  box-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.12), 0 10px 20px -8px rgba(0, 0, 0, 0.4);
   z-index: 4;
 }
 
@@ -241,7 +246,7 @@
   bottom: 0;
   left: 44%;
   width: 12%;
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.5);
 }
 
 /* Floating speed lines */
@@ -257,7 +262,7 @@
     linear-gradient(var(--color-sky-400), var(--color-sky-400)) 0 50% / 70% 3px no-repeat,
     linear-gradient(var(--color-sky-400), var(--color-sky-400)) 0 100% / 90% 3px no-repeat;
   border-radius: 3px;
-  opacity: 0.7;
+  opacity: 0.8;
 }
 
 /* Tagline chips shown under the illustration */
@@ -270,12 +275,21 @@
 }
 
 .login-chip {
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: var(--radius-pill);
   font-size: var(--text-sm);
-  color: #dbe8f5;
-  background: rgba(255, 255, 255, 0.06);
+  font-weight: 600;
+  color: #eaf2ff;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background-color var(--duration-fast) ease, transform var(--duration-fast) var(--ease-out);
+}
+
+.login-chip:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
 }
 
 /* ---------- Form panel ---------- */
@@ -284,22 +298,25 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-6) var(--space-4);
-  background: var(--color-canvas);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(127, 208, 255, 0.25), transparent 45%),
+    var(--color-canvas);
 }
 
 .login-card {
   width: 100%;
   max-width: 26rem;
   padding: var(--space-7) var(--space-6);
-  background: var(--color-surface);
-  border: 1px solid var(--color-line);
+  background: var(--color-white);
+  border: 1px solid #e3eafa;
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
-  transition: transform var(--duration-base) var(--ease-out);
+  transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) ease;
 }
 
 .login-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 24px 50px -16px rgba(31, 79, 209, 0.35);
 }
 
 .login-card-header {
@@ -309,6 +326,10 @@
 .login-card-header h1 {
   font-size: var(--text-2xl);
   margin-bottom: var(--space-2);
+  background: linear-gradient(120deg, var(--color-navy-800), var(--color-royal-600) 60%, var(--color-purple-600));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .login-card-header p {
@@ -337,6 +358,7 @@
   gap: var(--space-2);
   cursor: pointer;
   font-size: var(--text-sm);
+  font-weight: 500;
   color: var(--color-text);
 }
 
@@ -344,7 +366,7 @@
   width: 18px;
   height: 18px;
   margin: 0;
-  accent-color: var(--color-sky-600);
+  accent-color: var(--color-purple-600);
   cursor: pointer;
 }
 
@@ -355,13 +377,15 @@
 
 .forgot-link {
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--color-purple-700);
 }
 
 /* Full-width primary button */
 .login-submit {
   width: 100%;
   margin-top: var(--space-2);
+  min-height: 52px;
 }
 
 /* "Coming soon" note for forgot password (no extra page) */
@@ -369,7 +393,8 @@
   display: none;
   margin-top: var(--space-4);
   padding: var(--space-3) var(--space-4);
-  background: var(--color-sky-100);
+  background: linear-gradient(135deg, var(--color-sky-100), var(--color-purple-100));
+  border: 1px solid #d6e4ff;
   border-radius: var(--radius-md);
   font-size: var(--text-sm);
   color: var(--color-navy-800);
