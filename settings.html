@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | RideNova Bike Delivery Management</title>
+  <meta name="description" content="Configure your RideNova account: profile, company details, notifications, pricing rules and security preferences for bike delivery operations.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://example.com/settings.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RideNova">
+  <meta property="og:title" content="Settings | RideNova">
+  <meta property="og:description" content="Account and platform settings for bike ride and parcel delivery.">
+  <meta property="og:url" content="https://example.com/settings.html">
+  <meta property="og:image" content="https://example.com/images/ridenova-og.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RideNova Settings">
+  <meta name="twitter:description" content="Account and platform settings for bike ride and parcel delivery.">
+  <meta name="twitter:image" content="https://example.com/images/ridenova-og.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://example.com/settings.html#webpage",
+        "url": "https://example.com/settings.html",
+        "name": "Settings | RideNova",
+        "isPartOf": { "@id": "https://example.com/#website" },
+        "inLanguage": "en-GB"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://example.com/#website",
+        "url": "https://example.com/",
+        "name": "RideNova",
+        "description": "Bike ride and parcel delivery management software."
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://example.com/#organization",
+        "name": "RideNova",
+        "url": "https://example.com/",
+        "logo": "https://example.com/images/ridenova-logo.png"
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell">
+
+    <aside class="sidebar" aria-label="Sidebar">
+      <div class="sidebar-brand">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <circle cx="24" cy="24" r="20" fill="none" stroke="#5cc2f2" stroke-width="4"/>
+          <circle cx="24" cy="24" r="6" fill="#ffffff"/>
+          <path d="M24 4v8M24 36v8M4 24h8M36 24h8" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          <path d="M37 11l-4 4" stroke="#5cc2f2" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Ride<span>Nova</span></span>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <ul class="sidebar-nav" style="list-style:none;margin:0;padding:0;">
+          <li>
+            <a class="nav-link" href="dashboard.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+              Dashboard
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="customers.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Customers
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="riders.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg>
+              Riders
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="bike-rides.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M12 17.5l-3-7h6l3 7M9 10.5l2-4h3"/></svg>
+              Bike Rides
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="parcels.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 7.3L12 12l8.7-4.7M12 22V12"/></svg>
+              Parcels
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="tracking.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Tracking
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="payments.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              Payments
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="earnings.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              Earnings
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="reports.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+              Reports
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="settings.html" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+              Settings
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-user">
+        <span class="avatar" aria-hidden="true">AK</span>
+        <div class="sidebar-user-text">
+          <strong>Amara Kingsley</strong>
+          <span>Operations Manager</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main">
+
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="dashboard.html">RideNova</a></li>
+            <li aria-current="page">Settings</li>
+          </ol>
+        </nav>
+        <div class="topbar-actions">
+          <button class="notify" type="button" aria-label="Notifications, 3 unread">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <span class="notify-count" aria-hidden="true">3</span>
+          </button>
+          <div class="topbar-user">
+            <span class="avatar" aria-hidden="true">AK</span>
+            <div>
+              <strong>Amara Kingsley</strong>
+              <span>Operations Manager</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="main-content">
+
+        <div class="page-toolbar">
+          <section class="page-header" aria-labelledby="page-title">
+            <h1 id="page-title">Settings</h1>
+            <p>Manage your profile, company details, notifications, pricing and security.</p>
+          </section>
+          <div class="page-actions">
+            <button class="btn btn-ghost" type="button" title="Discard unsaved changes">Discard</button>
+            <button class="btn btn-primary" type="button" title="Save all settings">Save changes</button>
+          </div>
+        </div>
+
+        <div class="split-grid">
+
+          <section class="card side-card" aria-labelledby="profile-title">
+            <h2 id="profile-title">Your profile</h2>
+            <div class="setting-row">
+              <div>
+                <strong>Full name</strong>
+                <span>Shown to your team and on reports</span>
+              </div>
+              <div class="setting-control">
+                <label class="visually-hidden" for="set-name">Full name</label>
+                <input class="field-input" id="set-name" name="name" type="text" value="Amara Kingsley" autocomplete="name">
+              </div>
+            </div>
+            <div class="setting-row">
+              <div>
+                <strong>Email address</strong>
+                <span>Used for login and alerts</span>
+              </div>
+              <div class="setting-control">
+                <label class="visually-hidden" for="set-email">Email address</label>
+                <input class="field-input" id="set-email" name="email" type="email" value="amara@ridenova.com" autocomplete="email">
+              </div>
+            </div>
+            <div class="setting-row">
+              <div>
+                <strong>Role</strong>
+                <span>Set by your administrator</span>
+              </div>
+              <div class="setting-control">
+                <label class="visually-hidden" for="set-role">Role</label>
+                <select class="filter-select" id="set-role" name="role" disabled>
+                  <option>Operations Manager</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <section class="card side-card" aria-labelledby="company-title">
+            <h2 id="company-title">Company details</h2>
+            <div class="setting-row">
+              <div>
+                <strong>Company name</strong>
+                <span>Appears on invoices and receipts</span>
+              </div>
+              <div class="setting-control">
+                <label class="visually-hidden" for="set-company">Company name</label>
+                <input class="field-input" id="set-company" name="company" type="text" value="RideNova Logistics">
+              </div>
+            </div>
+            <div class="setting-row">
+              <div>
+                <strong>Default city</strong>
+                <span>Used for new bookings and riders</span>
+              </div>
+              <div class="setting-control">
+                <label class="visually-hidden" for="set-city">Default city</label>
+                <select class="filter-select" id="set-city" name="city">
+                  <option>Accra</option>
+                  <option>Berlin</option>
+                  <option>Lagos</option>
+                  <option>Chicago</option>
+                </select>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div>
+                <strong>Currency</strong>
+                <span>Used across fares and payouts</span>
+              </div>
+              <div class="setting-control">
+                <label class="visually-hidden" for="set-currency">Currency</label>
+                <select class="filter-select" id="set-currency" name="currency">
+                  <option>USD ($)</option>
+                  <option>EUR (€)</option>
+                  <option>GBP (£)</option>
+                  <option>GHS (₵)</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <section class="card side-card" aria-labelledby="notify-title">
+            <h2 id="notify-title">Notifications</h2>
+            <div class="setting-row">
+              <div>
+                <strong>New ride bookings</strong>
+                <span>Alert me when a booking is created</span>
+              </div>
+              <label class="check">
+                <input type="checkbox" name="notify_rides" checked>
+                <span>On</span>
+              </label>
+            </div>
+            <div class="setting-row">
+              <div>
+                <strong>Failed payments</strong>
+                <span>Alert me when a payment fails</span>
+              </div>
+              <label class="check">
+                <input type="checkbox" name="notify_payments" checked>
+                <span>On</span>
+              </label>
+            </div>
+            <div class="setting-row">
+              <div>
+                <strong>Weekly summary email</strong>
+                <span>Receive the week's report every Monday</span>
+              </div>
+              <label class="check">
+                <input type="checkbox" name="notify_weekly">
+                <span>Off</span>
+              </label>
+            </div>
+          </section>
+
+          <section class="card side-card" aria-labelledby="security-title">
+            <h2 id="security-title">Security</h2>
+            <div class="setting-row">
+              <div>
+                <strong>Current password</strong>
+                <span>Required to change your password</span>
+              </div>
+              <div class="setting-control">
+                <label class="visually-hidden" for="set-pass">Current password</label>
+                <input class="field-input" id="set-pass" name="current_password" type="password" autocomplete="current-password" placeholder="Enter current password">
+              </div>
+            </div>
+            <div class="setting-row">
+              <div>
+                <strong>Two-factor sign-in</strong>
+                <span>Add a code step when you log in</span>
+              </div>
+              <label class="check">
+                <input type="checkbox" name="two_factor" checked>
+                <span>On</span>
+              </label>
+            </div>
+          </section>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>
