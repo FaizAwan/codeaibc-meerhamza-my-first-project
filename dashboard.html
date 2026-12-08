@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Primary SEO -->
+  <title>Parcel Delivery Dashboard | RideNova Bike Ride Management</title>
+  <meta name="description" content="RideNova dashboard for bike ride bookings, rider activity, parcel deliveries and daily earnings at a glance.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://example.com/dashboard.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RideNova">
+  <meta property="og:title" content="Parcel Delivery Dashboard | RideNova">
+  <meta property="og:description" content="Track ride bookings, parcel deliveries and earnings in one dashboard.">
+  <meta property="og:url" content="https://example.com/dashboard.html">
+  <meta property="og:image" content="https://example.com/images/ridenova-og.png">
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RideNova Parcel Delivery Dashboard">
+  <meta name="twitter:description" content="Ride bookings, parcel status and earnings at a glance.">
+  <meta name="twitter:image" content="https://example.com/images/ridenova-og.png">
+
+  <!-- Schema.org JSON-LD (declarative data only) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://example.com/dashboard.html#webpage",
+        "url": "https://example.com/dashboard.html",
+        "name": "RideNova Parcel Delivery Dashboard",
+        "isPartOf": { "@id": "https://example.com/#website" },
+        "inLanguage": "en-GB"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://example.com/#website",
+        "url": "https://example.com/",
+        "name": "RideNova",
+        "description": "Bike ride and parcel delivery management software."
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://example.com/#organization",
+        "name": "RideNova",
+        "url": "https://example.com/",
+        "logo": "https://example.com/images/ridenova-logo.png"
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell">
+
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar" aria-label="Sidebar">
+
+      <div class="sidebar-brand">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <circle cx="24" cy="24" r="20" fill="none" stroke="#5cc2f2" stroke-width="4"/>
+          <circle cx="24" cy="24" r="6" fill="#ffffff"/>
+          <path d="M24 4v8M24 36v8M4 24h8M36 24h8" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          <path d="M37 11l-4 4" stroke="#5cc2f2" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Ride<span>Nova</span></span>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <ul class="sidebar-nav" style="list-style:none;margin:0;padding:0;">
+          <li>
+            <a class="nav-link" href="dashboard.html" aria-current="page">
+              <!-- Dashboard icon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+              Dashboard
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#rides" aria-disabled="true">
+              <!-- Rides icon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M12 17.5l-3-7h6l3 7M9 10.5l2-4h3"/></svg>
+              Rides
+              <span class="nav-soon">Soon</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#riders" aria-disabled="true">
+              <!-- Riders icon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg>
+              Riders
+              <span class="nav-soon">Soon</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#customers" aria-disabled="true">
+              <!-- Customers icon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Customers
+              <span class="nav-soon">Soon</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#parcels" aria-disabled="true">
+              <!-- Parcels icon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 7.3L12 12l8.7-4.7M12 22V12"/></svg>
+              Parcels
+              <span class="nav-soon">Soon</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#earnings" aria-disabled="true">
+              <!-- Earnings icon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              Earnings
+              <span class="nav-soon">Soon</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#settings" aria-disabled="true">
+              <!-- Settings icon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+              Settings
+              <span class="nav-soon">Soon</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- User profile block (bottom of sidebar) -->
+      <div class="sidebar-user">
+        <span class="avatar" aria-hidden="true">AK</span>
+        <div class="sidebar-user-text">
+          <strong>Amara Kingsley</strong>
+          <span>Operations Manager</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== Main column ===== -->
+    <div class="main">
+
+      <!-- Top navbar -->
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li>RideNova</li>
+            <li aria-current="page">Dashboard</li>
+          </ol>
+        </nav>
+
+        <div class="topbar-actions">
+          <button class="notify" type="button" aria-label="Notifications, 3 unread">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <span class="notify-count" aria-hidden="true">3</span>
+          </button>
+
+          <div class="topbar-user">
+            <span class="avatar" aria-hidden="true">AK</span>
+            <div>
+              <strong>Amara Kingsley</strong>
+              <span>Operations Manager</span>
+            </div>
+          </div>
+          <span class="avatar" aria-label="Profile: Amara Kingsley" role="img" style="display:inline-flex;" >AK</span>
+        </div>
+      </header>
+
+      <!-- Main content -->
+      <main class="content" id="main-content">
+
+        <section class="page-header" aria-labelledby="welcome-title">
+          <h1 id="welcome-title">Welcome back, Amara</h1>
+          <p>Here is your bike delivery overview for Monday, 14 July 2025.</p>
+        </section>
+
+        <!-- Statistic cards -->
+        <section aria-labelledby="stats-title">
+          <h2 id="stats-title" class="visually-hidden">Key statistics</h2>
+          <div class="stats-grid">
+
+            <article class="card stat-card">
+              <div class="stat-top">
+                <span class="stat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                </span>
+              </div>
+              <p class="stat-value">1,284</p>
+              <p class="stat-label">Customers</p>
+              <p class="trend">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                +12% this week
+              </p>
+            </article>
+
+            <article class="card stat-card">
+              <div class="stat-top">
+                <span class="stat-icon stat-icon--blue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M12 17.5l-3-7h6l3 7M9 10.5l2-4h3"/></svg>
+                </span>
+              </div>
+              <p class="stat-value">86</p>
+              <p class="stat-label">Riders</p>
+              <p class="trend">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                +4% this week
+              </p>
+            </article>
+
+            <article class="card stat-card">
+              <div class="stat-top">
+                <span class="stat-icon stat-icon--navy" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v4M4.9 4.9l2.8 2.8M2 12h4M19.1 4.9l-2.8 2.8M22 12h-4"/><circle cx="12" cy="14" r="7"/></svg>
+                </span>
+              </div>
+              <p class="stat-value">3,492</p>
+              <p class="stat-label">Rides</p>
+              <p class="trend">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                +18% this week
+              </p>
+            </article>
+
+            <article class="card stat-card">
+              <div class="stat-top">
+                <span class="stat-icon stat-icon--green" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 7.3L12 12l8.7-4.7M12 22V12"/></svg>
+                </span>
+              </div>
+              <p class="stat-value">946</p>
+              <p class="stat-label">Parcels</p>
+              <p class="trend">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                +9% this week
+              </p>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- Earnings card and recent bookings -->
+        <div class="dash-grid">
+
+          <!-- Today's earnings -->
+          <section class="card earnings" aria-labelledby="earnings-title">
+            <div class="section-head">
+              <h2 id="earnings-title">Today's earnings</h2>
+              <span>14 Jul</span>
+            </div>
+
+            <p class="earnings-amount">$4,826.50</p>
+
+            <p class="earnings-compare">
+              <span class="trend">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                +8.2%
+              </span>
+              compared with yesterday ($4,460.00)
+            </p>
+
+            <!-- CSS-only bar visual; heights are set with --h -->
+            <div class="bars" role="img" aria-label="Last seven days earnings: Mon 62%, Tue 70%, Wed 58%, Thu 74%, Fri 81%, Sat 66%, Today 90% of the weekly peak">
+              <span class="bar" style="--h: 62%;" aria-hidden="true"></span>
+              <span class="bar" style="--h: 70%;" aria-hidden="true"></span>
+              <span class="bar" style="--h: 58%;" aria-hidden="true"></span>
+              <span class="bar" style="--h: 74%;" aria-hidden="true"></span>
+              <span class="bar" style="--h: 81%;" aria-hidden="true"></span>
+              <span class="bar" style="--h: 66%;" aria-hidden="true"></span>
+              <span class="bar bar--today" style="--h: 90%;" aria-hidden="true"></span>
+            </div>
+            <div class="bars-labels" aria-hidden="true">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Today</span>
+            </div>
+
+            <div class="earnings-split">
+              <div>
+                <strong>$3,910.00</strong>
+                <span>Ride fares</span>
+              </div>
+              <div>
+                <strong>$916.50</strong>
+                <span>Parcel fees</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Recent ride bookings -->
+          <section class="card table-card" aria-labelledby="rides-title">
+            <div class="section-head">
+              <h2 id="rides-title">Recent ride bookings</h2>
+              <span>Last 5 bookings</span>
+            </div>
+
+            <div class="table-scroll" tabindex="0" role="region" aria-labelledby="rides-caption">
+              <table class="data-table">
+                <caption id="rides-caption" class="visually-hidden">Recent ride bookings with booking ID, customer, rider, route, distance, fare and status</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Booking ID</th>
+                    <th scope="col">Customer</th>
+                    <th scope="col">Rider</th>
+                    <th scope="col">Pickup to drop-off</th>
+                    <th scope="col">Distance</th>
+                    <th scope="col">Fare</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>RN-30412</td>
+                    <td>Daniel Osei</td>
+                    <td>Kwame Mensah</td>
+                    <td class="cell-muted">Harbour Rd to Central Station</td>
+                    <td class="cell-nowrap">4.2 km</td>
+                    <td class="cell-nowrap">$12.80</td>
+                    <td><span class="badge badge-success">Delivered</span></td>
+                  </tr>
+                  <tr>
+                    <td>RN-30413</td>
+                    <td>Priya Raman</td>
+                    <td>Lena Fischer</td>
+                    <td class="cell-muted">Maple Ave to Riverside Mall</td>
+                    <td class="cell-nowrap">6.8 km</td>
+                    <td class="cell-nowrap">$18.50</td>
+                    <td><span class="badge badge-transit">In transit</span></td>
+                  </tr>
+                  <tr>
+                    <td>RN-30414</td>
+                    <td>Tomas Lindqvist</td>
+                    <td>Unassigned</td>
+                    <td class="cell-muted">Elm Park to Oak Terrace</td>
+                    <td class="cell-nowrap">2.1 km</td>
+                    <td class="cell-nowrap">$7.20</td>
+                    <td><span class="badge badge-pending">Pending</span></td>
+                  </tr>
+                  <tr>
+                    <td>RN-30415</td>
+                    <td>Grace Adeyemi</td>
+                    <td>Samuel Boateng</td>
+                    <td class="cell-muted">Station Sq to Bayview Hotel</td>
+                    <td class="cell-nowrap">3.5 km</td>
+                    <td class="cell-nowrap">$9.90</td>
+                    <td><span class="badge badge-pickup">Picked up</span></td>
+                  </tr>
+                  <tr>
+                    <td>RN-30416</td>
+                    <td>Marco Bianchi</td>
+                    <td>Kwame Mensah</td>
+                    <td class="cell-muted">Lakeview Dr to Tech Park</td>
+                    <td class="cell-nowrap">8.0 km</td>
+                    <td class="cell-nowrap">$0.00</td>
+                    <td><span class="badge badge-cancel">Cancelled</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Recent parcel deliveries -->
+          <section class="card table-card table-card--wide" aria-labelledby="parcels-title">
+            <div class="section-head">
+              <h2 id="parcels-title">Recent parcel deliveries</h2>
+              <span>Last 5 parcels</span>
+            </div>
+
+            <div class="table-scroll" tabindex="0" role="region" aria-labelledby="parcels-caption">
+              <table class="data-table">
+                <caption id="parcels-caption" class="visually-hidden">Recent parcel deliveries with parcel ID, recipient, weight, rider, ETA and status</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Parcel ID</th>
+                    <th scope="col">Recipient</th>
+                    <th scope="col">Weight</th>
+                    <th scope="col">Rider</th>
+                    <th scope="col">ETA</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>PX-88104</td>
+                    <td>Hannah Clarke</td>
+                    <td class="cell-nowrap">2.4 kg</td>
+                    <td>Kwame Mensah</td>
+                    <td class="cell-nowrap">Today, 15:20</td>
+                    <td><span class="badge badge-transit">In transit</span></td>
+                  </tr>
+                  <tr>
+                    <td>PX-88105</td>
+                    <td>Ibrahim Yusuf</td>
+                    <td class="cell-nowrap">0.8 kg</td>
+                    <td>Lena Fischer</td>
+                    <td class="cell-nowrap">Today, 16:05</td>
+                    <td><span class="badge badge-pickup">Picked up</span></td>
+                  </tr>
+                  <tr>
+                    <td>PX-88106</td>
+                    <td>Sofia Rossi</td>
+                    <td class="cell-nowrap">5.1 kg</td>
+                    <td>Unassigned</td>
+                    <td class="cell-nowrap">Today, 17:40</td>
+                    <td><span class="badge badge-pending">Pending</span></td>
+                  </tr>
+                  <tr>
+                    <td>PX-88101</td>
+                    <td>Noah Patel</td>
+                    <td class="cell-nowrap">1.2 kg</td>
+                    <td>Samuel Boateng</td>
+                    <td class="cell-nowrap">Today, 11:10</td>
+                    <td><span class="badge badge-success">Delivered</span></td>
+                  </tr>
+                  <tr>
+                    <td>PX-88102</td>
+                    <td>Mei Lin Chan</td>
+                    <td class="cell-nowrap">3.6 kg</td>
+                    <td>Lena Fischer</td>
+                    <td class="cell-nowrap">Today, 12:30</td>
+                    <td><span class="badge badge-cancel">Cancelled</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>

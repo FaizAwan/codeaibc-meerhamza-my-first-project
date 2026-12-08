@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Primary SEO -->
+  <title>RideNova Login | Bike Delivery Management Software</title>
+  <meta name="description" content="Log in to RideNova, the bike delivery management platform for ride booking and parcel delivery dashboards.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://example.com/login.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RideNova">
+  <meta property="og:title" content="RideNova Login | Bike Delivery Management Software">
+  <meta property="og:description" content="Log in to manage ride bookings and parcel deliveries in one place.">
+  <meta property="og:url" content="https://example.com/login.html">
+  <meta property="og:image" content="https://example.com/images/ridenova-og.png">
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RideNova Login">
+  <meta name="twitter:description" content="Bike delivery management for ride booking and parcel delivery.">
+  <meta name="twitter:image" content="https://example.com/images/ridenova-og.png">
+
+  <!-- Schema.org JSON-LD (declarative data only, no executable script) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://example.com/#website",
+        "url": "https://example.com/",
+        "name": "RideNova",
+        "description": "Bike ride and parcel delivery management software.",
+        "inLanguage": "en-GB"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://example.com/#organization",
+        "name": "RideNova",
+        "url": "https://example.com/",
+        "logo": "https://example.com/images/ridenova-logo.png",
+        "description": "Bike delivery management platform for ride booking and parcel delivery."
+      }
+    ]
+  }
+  </script>
+
+  <!-- Font: one modern sans-serif, loaded with font-display swap.
+       Falls back to the system font stack in base.css if unavailable. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+  <!-- Skip link for keyboard users -->
+  <a class="skip-link" href="#login-form">Skip to login form</a>
+
+  <div class="login-page">
+
+    <!-- Brand visual panel (decorative) -->
+    <aside class="login-visual" aria-label="RideNova introduction">
+
+      <div class="brand">
+        <!-- Logo mark: a wheel with a speed line and nova spark -->
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <circle cx="24" cy="24" r="20" fill="none" stroke="#5cc2f2" stroke-width="4"/>
+          <circle cx="24" cy="24" r="6" fill="#ffffff"/>
+          <path d="M24 4v8M24 36v8M4 24h8M36 24h8" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          <path d="M37 11l-4 4" stroke="#5cc2f2" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Ride<span>Nova</span></span>
+      </div>
+
+      <div class="login-visual-copy">
+        <h2>Ride smarter. Deliver faster.</h2>
+        <p>One dashboard for ride booking, rider operations and parcel delivery tracking.</p>
+      </div>
+
+      <!-- CSS-drawn bike delivery scene -->
+      <div class="scene" aria-hidden="true">
+        <div class="speed-lines"></div>
+        <div class="scene-road"></div>
+        <div class="bike">
+          <span class="bike-wheel bike-wheel--rear"></span>
+          <span class="bike-wheel bike-wheel--front"></span>
+          <span class="bike-frame bike-frame--seat"></span>
+          <span class="bike-frame bike-frame--down"></span>
+          <span class="bike-frame bike-frame--fork"></span>
+          <span class="bike-frame bike-frame--handle"></span>
+        </div>
+        <div class="rider">
+          <span class="rider-head"></span>
+          <span class="rider-body"></span>
+        </div>
+        <div class="parcel"></div>
+      </div>
+
+      <div class="login-chips">
+        <span class="login-chip">Live rider tracking</span>
+        <span class="login-chip">Fare management</span>
+        <span class="login-chip">Parcel status</span>
+      </div>
+    </aside>
+
+    <!-- Login form panel -->
+    <main class="login-panel" id="main">
+      <section class="login-card" aria-labelledby="login-title">
+
+        <header class="login-card-header">
+          <h1 id="login-title">Welcome back</h1>
+          <p>Log in to manage bike ride bookings and parcel deliveries.</p>
+        </header>
+
+        <!-- Static demo form: submits to dashboard.html, no authentication -->
+        <form class="login-form" id="login-form" action="dashboard.html" method="get" novalidate-off>
+
+          <div class="field">
+            <label class="field-label" for="email">Email address</label>
+            <input
+              class="field-input"
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="you@company.com"
+              required
+              aria-describedby="email-error">
+            <p class="field-error" id="email-error">Enter a valid email address, such as name@company.com.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="password">Password</label>
+            <input
+              class="field-input"
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="At least 8 characters"
+              required
+              minlength="8"
+              aria-describedby="password-error">
+            <p class="field-error" id="password-error">Password must be at least 8 characters long.</p>
+          </div>
+
+          <div class="login-options">
+            <label class="check">
+              <input type="checkbox" name="remember" value="yes">
+              <span>Remember me</span>
+            </label>
+            <a class="forgot-link" href="#forgot-password">Forgot password?</a>
+          </div>
+
+          <!-- Shown when the "Forgot password?" link is used (no extra page) -->
+          <div class="coming-soon" id="forgot-password" role="status">
+            Password reset is coming soon. Please contact your RideNova administrator for now.
+          </div>
+
+          <button class="btn btn-primary login-submit" type="submit">Log in</button>
+        </form>
+
+        <p class="login-footer-note">Need access? Ask your RideNova administrator.</p>
+      </section>
+    </main>
+
+  </div>
+
+</body>
+</html>

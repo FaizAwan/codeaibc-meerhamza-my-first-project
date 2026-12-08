@@ -1,2 +1,5 @@
-# codeaibc-meerhamza-my-first-project
-bike ride and parcel by meer
+# bike ride and parcel
+
+Built by **meer** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/meerhamza/my-first-project/

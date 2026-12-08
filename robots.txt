@@ -1,0 +1,7 @@
+# RideNova robots.txt
+# Allow all crawlers to index the public pages.
+User-agent: *
+Allow: /
+
+# Sitemap location (replace with your real domain before publishing)
+Sitemap: https://example.com/sitemap.xml

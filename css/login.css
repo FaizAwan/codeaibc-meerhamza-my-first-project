@@ -1,0 +1,430 @@
+/* =========================================================
+   Login page styles
+   Split layout: brand visual panel + form card.
+   Depends on css/base.css for tokens and shared components.
+   ========================================================= */
+
+/* ---------- Page layout ---------- */
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+/* ---------- Visual (brand) panel ---------- */
+.login-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  color: var(--color-white);
+  background:
+    radial-gradient(circle at 85% 15%, rgba(92, 194, 242, 0.25), transparent 45%),
+    linear-gradient(160deg, var(--color-navy-900) 0%, var(--color-navy-700) 100%);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Brand row */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+
+.brand-name {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-white);
+}
+
+.brand-name span {
+  color: var(--color-sky-400);
+}
+
+.login-visual-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 30rem;
+}
+
+.login-visual-copy h2 {
+  font-size: var(--text-3xl);
+  color: var(--color-white);
+  margin-bottom: var(--space-3);
+}
+
+.login-visual-copy p {
+  color: #c7d8ea;
+  font-size: var(--text-lg);
+}
+
+/* ---------- CSS illustration: bike delivery scene ---------- */
+/* Fixed aspect ratio reserves space so the layout does not shift (CLS) */
+.scene {
+  position: relative;
+  width: 100%;
+  max-width: 34rem;
+  aspect-ratio: 16 / 10;
+  margin-top: auto;
+  z-index: 1;
+}
+
+/* Sky glow behind the scene */
+.scene::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 8%;
+  height: 40%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(92, 194, 242, 0.35), transparent 70%);
+  z-index: 0;
+}
+
+/* Road: a gradient strip along the bottom */
+.scene-road {
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  bottom: 0;
+  height: 22%;
+  background: linear-gradient(180deg, #24466c 0%, #142d4d 100%);
+  border-top: 3px solid var(--color-sky-400);
+  z-index: 1;
+}
+
+/* Dashed centre line */
+.scene-road::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 45%;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.7) 0 18px,
+    transparent 18px 36px
+  );
+}
+
+/* Bicycle: built from two wheels, a frame and a rider body */
+.bike {
+  position: absolute;
+  left: 14%;
+  bottom: 18%;
+  width: 56%;
+  height: 46%;
+  z-index: 2;
+}
+
+.bike-wheel {
+  position: absolute;
+  bottom: 0;
+  width: 44%;
+  aspect-ratio: 1;
+  border: 6px solid var(--color-white);
+  border-radius: 50%;
+}
+
+.bike-wheel::after {
+  content: "";
+  position: absolute;
+  inset: 30%;
+  border-radius: 50%;
+  background: var(--color-sky-400);
+}
+
+.bike-wheel--rear { left: 0; }
+.bike-wheel--front { right: 0; }
+
+/* Frame bars drawn with rotated bordered shapes */
+.bike-frame {
+  position: absolute;
+  height: 6px;
+  background: var(--color-sky-400);
+  border-radius: 3px;
+  transform-origin: left center;
+}
+
+.bike-frame--seat {
+  left: 18%;
+  bottom: 62%;
+  width: 36%;
+  transform: rotate(-22deg);
+}
+
+.bike-frame--down {
+  left: 18%;
+  bottom: 22%;
+  width: 62%;
+  transform: rotate(-16deg);
+}
+
+.bike-frame--fork {
+  left: 74%;
+  bottom: 22%;
+  width: 30%;
+  height: 5px;
+  transform: rotate(-72deg);
+  transform-origin: left bottom;
+}
+
+.bike-frame--handle {
+  left: 74%;
+  bottom: 72%;
+  width: 16%;
+  height: 5px;
+  background: var(--color-white);
+}
+
+/* Rider body: head and torso */
+.rider {
+  position: absolute;
+  left: 40%;
+  bottom: 56%;
+  width: 22%;
+  height: 40%;
+  z-index: 3;
+}
+
+.rider-head {
+  position: absolute;
+  top: 0;
+  left: 32%;
+  width: 34%;
+  aspect-ratio: 1;
+  background: #f4c9a5;
+  border-radius: 50%;
+}
+
+.rider-body {
+  position: absolute;
+  top: 34%;
+  left: 18%;
+  width: 60%;
+  height: 58%;
+  background: var(--color-sky-500);
+  border-radius: 40% 40% 12% 12%;
+  transform: rotate(-12deg);
+}
+
+/* Parcel box strapped to the rear */
+.parcel {
+  position: absolute;
+  left: 4%;
+  bottom: 48%;
+  width: 16%;
+  aspect-ratio: 1;
+  background: linear-gradient(145deg, #e9b872, #c58b3c);
+  border-radius: 6px;
+  box-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.12);
+  z-index: 4;
+}
+
+/* Parcel tape stripe */
+.parcel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 44%;
+  width: 12%;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/* Floating speed lines */
+.speed-lines {
+  position: absolute;
+  left: 2%;
+  top: 40%;
+  width: 14%;
+  height: 26%;
+  z-index: 2;
+  background:
+    linear-gradient(var(--color-sky-400), var(--color-sky-400)) 0 0 / 100% 3px no-repeat,
+    linear-gradient(var(--color-sky-400), var(--color-sky-400)) 0 50% / 70% 3px no-repeat,
+    linear-gradient(var(--color-sky-400), var(--color-sky-400)) 0 100% / 90% 3px no-repeat;
+  border-radius: 3px;
+  opacity: 0.7;
+}
+
+/* Tagline chips shown under the illustration */
+.login-chips {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.login-chip {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  color: #dbe8f5;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- Form panel ---------- */
+.login-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6) var(--space-4);
+  background: var(--color-canvas);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 26rem;
+  padding: var(--space-7) var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.login-card:hover {
+  transform: translateY(-2px);
+}
+
+.login-card-header {
+  margin-bottom: var(--space-6);
+}
+
+.login-card-header h1 {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-2);
+}
+
+.login-card-header p {
+  color: var(--color-text-muted);
+}
+
+/* Form layout */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* Remember me row: checkbox and forgot link on one line */
+.login-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--color-sky-600);
+  cursor: pointer;
+}
+
+.check input:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.forgot-link {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+/* Full-width primary button */
+.login-submit {
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+/* "Coming soon" note for forgot password (no extra page) */
+.coming-soon {
+  display: none;
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-sky-100);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  color: var(--color-navy-800);
+}
+
+.coming-soon:target {
+  display: block;
+}
+
+.login-footer-note {
+  margin-top: var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* ---------- Responsive layout ---------- */
+
+/* Tablet landscape and up: side by side */
+@media (min-width: 900px) {
+  .login-page {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+
+  .login-visual {
+    padding: var(--space-7);
+  }
+
+  .login-panel {
+    padding: var(--space-7);
+  }
+}
+
+/* Mobile and small tablet: compact visual header above the form */
+@media (max-width: 899px) {
+  .login-visual {
+    gap: var(--space-4);
+    padding: var(--space-5) var(--space-4);
+  }
+
+  /* Hide the large illustration and chips on small screens */
+  .login-visual .scene,
+  .login-visual .login-chips,
+  .login-visual-copy p {
+    display: none;
+  }
+
+  .login-visual-copy h2 {
+    font-size: var(--text-xl);
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .login-card {
+    padding: var(--space-6) var(--space-4);
+  }
+}
