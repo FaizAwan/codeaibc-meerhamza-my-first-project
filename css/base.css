@@ -1,89 +1,95 @@
 /* =========================================================
-   RideNova base stylesheet (premium theme)
+   RideNova base stylesheet (cute pastel theme)
    Shared design tokens, reset and reusable components.
-   Every page loads this file, so changing a token here
-   updates the whole product consistently.
+   Palette: lavender, baby blue, mint, soft purple,
+   cream white, deep purple and sky blue. No pink, red or rose.
    ========================================================= */
 
 /* ---------- 1. Design tokens ---------- */
 :root {
-  /* Brand colours: deep royal blue family */
-  --color-navy-900: #071a4a;   /* deepest royal navy, sidebar base */
-  --color-navy-800: #0b2565;   /* headings and primary text */
-  --color-navy-700: #1538a0;   /* secondary royal blue */
-  --color-royal-600: #1f4fd1;  /* primary action colour */
-  --color-royal-500: #3b6cf0;
-  --color-sky-600: #0a7bc2;    /* accent text on light surfaces (AA contrast) */
-  --color-sky-500: #3fb4ff;    /* soft sky blue, highlights */
-  --color-sky-400: #7fd0ff;    /* accent on dark surfaces */
-  --color-sky-100: #e6f5ff;    /* tinted backgrounds */
-  --color-sky-50: #f3faff;
+  /* Pastel palette */
+  --color-lavender: #E8E3FF;
+  --color-baby-blue: #DCEEFF;
+  --color-mint: #DDF5E8;
+  --color-soft-purple: #BDB0F0;
+  --color-cream: #FFFDF5;
+  --color-deep-purple: #6655A5;
+  --color-sky-blue: #83B9ED;
 
-  /* Purple accents */
-  --color-purple-700: #5b2bd6;
-  --color-purple-600: #7044f0;
-  --color-purple-500: #8b5cf6;
-  --color-purple-100: #efe9ff;
-
-  /* Blue (kept for info badges) */
-  --color-blue-600: #2456d6;
-  --color-blue-100: #e6edff;
-
-  /* Neutrals */
+  /* Text and structure (deep purple family for readability) */
+  --color-navy-900: #3A2F6B;   /* sidebar/darkest text */
+  --color-navy-800: #4A3D85;   /* headings */
+  --color-navy-700: #6655A5;   /* secondary headings, icons */
+  --color-text: #3B3560;       /* body text */
+  --color-text-muted: #6D6893; /* secondary text (AA on white) */
+  --color-line: #E4DEF7;       /* borders and dividers */
   --color-white: #ffffff;
-  --color-surface: #ffffff;
-  --color-canvas: #f4f7ff;     /* soft blue-white page background */
-  --color-line: #dfe6fa;       /* borders and dividers */
-  --color-text: #1a2747;       /* body text */
-  --color-text-muted: #56637f; /* secondary text (AA on white) */
+  --color-surface: #FFFFFF;
+  --color-canvas: #F6F4FF;
 
-  /* Status colours (always paired with text labels) */
-  --color-success-700: #107a4b;
-  --color-success-100: #dcf7ea;
-  --color-amber-700: #8a5a00;
-  --color-amber-100: #fff3d6;
-  --color-danger-700: #c0263b;
-  --color-danger-100: #fde5e9;
+  /* Accent colours used across the UI */
+  --color-royal-600: #6655A5;  /* primary action colour (deep purple) */
+  --color-royal-500: #83B9ED;  /* focus and highlight (sky blue) */
+  --color-purple-700: #5B4B9A;
+  --color-purple-600: #7B6CC4;
+  --color-purple-500: #BDB0F0;
+  --color-purple-100: #EFEBFF;
+  --color-sky-600: #3F7FC2;    /* accent text on light surfaces */
+  --color-sky-500: #83B9ED;
+  --color-sky-400: #A8D2F5;
+  --color-sky-100: #DCEEFF;
+  --color-sky-50: #F1F8FF;
+  --color-blue-600: #3F7FC2;
+  --color-blue-100: #DCEEFF;
+
+  /* Status colours (always paired with text labels, never rose or red) */
+  --color-success-700: #2E7D5B;
+  --color-success-100: #DDF5E8;
+  --color-amber-700: #8A6A1F;
+  --color-amber-100: #FFF6DC;
+  --color-danger-700: #5B4B9A;
+  --color-danger-100: #ECE8FA;
 
   /* Gradients */
-  --gradient-brand: linear-gradient(135deg, #1538a0 0%, #1f4fd1 45%, #7044f0 100%);
-  --gradient-sky: linear-gradient(135deg, #3fb4ff 0%, #1f4fd1 100%);
-  --gradient-accent: linear-gradient(135deg, #8b5cf6 0%, #5b2bd6 100%);
-  --gradient-surface: linear-gradient(180deg, #ffffff 0%, #f5f8ff 100%);
+  --gradient-brand: linear-gradient(135deg, #E8E3FF 0%, #BDB0F0 45%, #83B9ED 100%);
+  --gradient-sky: linear-gradient(135deg, #DCEEFF 0%, #83B9ED 100%);
+  --gradient-accent: linear-gradient(135deg, #BDB0F0 0%, #6655A5 100%);
+  --gradient-mint: linear-gradient(135deg, #DDF5E8 0%, #A8E6C8 100%);
+  --gradient-surface: linear-gradient(180deg, #FFFFFF 0%, #FBFAFF 100%);
 
   /* Focus ring */
-  --color-focus: #3b6cf0;
+  --color-focus: #83B9ED;
 
   /* Spacing scale (8px base, with a 4px half step) */
-  --space-1: 0.25rem;  /* 4px  */
-  --space-2: 0.5rem;   /* 8px  */
-  --space-3: 0.75rem;  /* 12px */
-  --space-4: 1rem;     /* 16px */
-  --space-5: 1.5rem;   /* 24px */
-  --space-6: 2rem;     /* 32px */
-  --space-7: 2.5rem;   /* 40px */
-  --space-8: 3rem;     /* 48px */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.5rem;
+  --space-8: 3rem;
 
-  /* Radii */
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
+  /* Radii: extra rounded for the cute look */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
   --radius-pill: 999px;
 
-  /* Shadows: soft, layered, blue-tinted for a premium depth */
-  --shadow-sm: 0 1px 2px rgba(7, 26, 74, 0.05), 0 2px 6px rgba(31, 79, 209, 0.06);
-  --shadow-md: 0 6px 12px -4px rgba(7, 26, 74, 0.08), 0 16px 32px -12px rgba(31, 79, 209, 0.18);
-  --shadow-lg: 0 12px 20px -6px rgba(7, 26, 74, 0.10), 0 28px 56px -16px rgba(31, 79, 209, 0.28);
-  --shadow-glow: 0 10px 30px -8px rgba(63, 180, 255, 0.55);
-  --shadow-purple: 0 10px 28px -8px rgba(112, 68, 240, 0.55);
+  /* Shadows: soft lavender and blue tinted depth */
+  --shadow-sm: 0 2px 6px rgba(102, 85, 165, 0.08), 0 4px 12px rgba(131, 185, 237, 0.10);
+  --shadow-md: 0 8px 18px -6px rgba(102, 85, 165, 0.14), 0 18px 36px -14px rgba(131, 185, 237, 0.25);
+  --shadow-lg: 0 14px 26px -8px rgba(102, 85, 165, 0.16), 0 30px 56px -16px rgba(131, 185, 237, 0.32);
+  --shadow-glow: 0 10px 28px -8px rgba(131, 185, 237, 0.55);
+  --shadow-purple: 0 10px 28px -8px rgba(189, 176, 240, 0.7);
 
   /* Typography */
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --text-xs: 0.75rem;                       /* 12px */
-  --text-sm: 0.875rem;                      /* 14px */
-  --text-base: 1rem;                        /* 16px */
-  --text-lg: 1.125rem;                      /* 18px */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
   --text-xl: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
   --text-2xl: clamp(1.375rem, 1.1rem + 1.2vw, 1.875rem);
   --text-3xl: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
@@ -109,20 +115,56 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   font-family: var(--font-sans);
   font-size: var(--text-base);
   line-height: var(--leading-normal);
   color: var(--color-text);
   background:
-    radial-gradient(ellipse at 100% 0%, rgba(127, 208, 255, 0.18), transparent 50%),
-    radial-gradient(ellipse at 0% 100%, rgba(139, 92, 246, 0.08), transparent 45%),
-    var(--color-canvas);
+    radial-gradient(ellipse at 100% 0%, rgba(131, 185, 237, 0.30), transparent 50%),
+    radial-gradient(ellipse at 0% 100%, rgba(221, 245, 232, 0.55), transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(232, 227, 255, 0.55), transparent 60%),
+    linear-gradient(160deg, #F6F4FF 0%, #EEF4FF 55%, #F4FBF8 100%);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  /* Prevent accidental horizontal page scrolling */
   overflow-x: hidden;
+}
+
+/* Decorative floating background layer for the management pages (purely visual) */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.6;
+  animation: pastel-float 18s ease-in-out infinite;
+}
+
+body::before {
+  width: 360px;
+  height: 360px;
+  top: -120px;
+  right: -100px;
+  background: radial-gradient(circle, rgba(189, 176, 240, 0.7), transparent 70%);
+}
+
+body::after {
+  width: 300px;
+  height: 300px;
+  bottom: -110px;
+  left: 30%;
+  background: radial-gradient(circle, rgba(131, 185, 237, 0.55), transparent 70%);
+  animation-delay: -7s;
+}
+
+@keyframes pastel-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(18px, -14px) scale(1.05); }
 }
 
 img,
@@ -138,7 +180,7 @@ h4 {
   margin: 0;
   color: var(--color-navy-800);
   line-height: var(--leading-tight);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   font-weight: 800;
 }
 
@@ -157,7 +199,6 @@ a:hover {
   text-decoration: none;
 }
 
-/* Clear, consistent keyboard focus for every interactive element */
 :focus {
   outline: none;
 }
@@ -169,8 +210,6 @@ a:hover {
 }
 
 /* ---------- 3. Accessibility helpers ---------- */
-
-/* Hide content visually but keep it available to screen readers */
 .visually-hidden {
   position: absolute !important;
   width: 1px;
@@ -183,14 +222,13 @@ a:hover {
   border: 0;
 }
 
-/* Skip link: hidden until focused by keyboard users */
 .skip-link {
   position: absolute;
   top: var(--space-3);
   left: var(--space-3);
   z-index: 100;
   padding: var(--space-2) var(--space-4);
-  background: var(--gradient-brand);
+  background: var(--gradient-accent);
   color: var(--color-white);
   border-radius: var(--radius-sm);
   font-weight: 600;
@@ -206,7 +244,7 @@ a:hover {
 
 /* ---------- 4. Shared components ---------- */
 
-/* Buttons */
+/* Buttons: lavender-to-purple primary, sky blue and mint highlights */
 .btn {
   position: relative;
   display: inline-flex;
@@ -240,20 +278,19 @@ a:hover {
   transform: translateY(0) scale(0.98);
 }
 
-/* Primary: royal-to-purple gradient with a glowing shadow */
+/* Primary: lavender to soft purple with a sky glow */
 .btn-primary {
-  background: var(--gradient-brand);
+  background: linear-gradient(120deg, #BDB0F0 0%, #9C8EE0 55%, #83B9ED 100%);
   color: var(--color-white);
-  box-shadow: 0 6px 16px -4px rgba(31, 79, 209, 0.45);
+  box-shadow: 0 8px 20px -6px rgba(131, 185, 237, 0.55);
 }
 
 .btn-primary:hover {
   color: var(--color-white);
-  box-shadow: var(--shadow-purple);
-  filter: brightness(1.06);
+  box-shadow: var(--shadow-purple), 0 10px 24px -8px rgba(131, 185, 237, 0.6);
+  filter: brightness(1.04);
 }
 
-/* Subtle light sweep across primary buttons on hover */
 .btn-primary::after {
   content: "";
   position: absolute;
@@ -261,7 +298,7 @@ a:hover {
   left: -75%;
   width: 50%;
   height: 100%;
-  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
   transform: skewX(-20deg);
   transition: left 0.6s var(--ease-out);
   pointer-events: none;
@@ -279,23 +316,23 @@ a:hover {
 }
 
 .btn-ghost:hover {
-  background: var(--color-sky-100);
-  border-color: #bcd5fb;
-  color: var(--color-royal-600);
+  background: var(--color-baby-blue);
+  border-color: #BFD9F4;
+  color: var(--color-deep-purple);
   box-shadow: var(--shadow-md);
 }
 
 .btn:disabled,
 .btn[aria-disabled="true"] {
-  background: #d7def0;
-  color: #66738f;
+  background: #E9E6F4;
+  color: #8E89A8;
   cursor: not-allowed;
   box-shadow: none;
   transform: none;
   filter: none;
 }
 
-/* Badges (status pills: always include text) */
+/* Badges: rounded pastel status pills (text always included) */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -321,20 +358,22 @@ a:hover {
   height: 6px;
   border-radius: 50%;
   background: currentColor;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.6);
 }
 
-.badge-success { background: var(--color-success-100); color: var(--color-success-700); border-color: #bdeed5; }
-.badge-transit { background: var(--color-sky-100); color: var(--color-sky-600); border-color: #b9e3ff; }
-.badge-pending { background: var(--color-amber-100); color: var(--color-amber-700); border-color: #ffe3a3; }
-.badge-pickup  { background: var(--color-purple-100); color: var(--color-purple-700); border-color: #d9cbff; }
-.badge-cancel  { background: var(--color-danger-100); color: var(--color-danger-700); border-color: #f9c9d1; }
+.badge-success { background: var(--color-success-100); color: var(--color-success-700); border-color: #C2EBD5; }
+.badge-transit { background: var(--color-baby-blue); color: var(--color-sky-600); border-color: #B7DBF9; }
+.badge-pending { background: var(--color-amber-100); color: var(--color-amber-700); border-color: #F3E0A2; }
+.badge-pickup  { background: var(--color-lavender); color: var(--color-deep-purple); border-color: #D2C9F5; }
+.badge-cancel  { background: var(--color-danger-100); color: var(--color-danger-700); border-color: #D4CCF2; }
 
-/* Cards: rounded, soft layered shadow, gentle hover lift */
+/* Cards: white glass style, rounded, soft purple and blue shadow */
 .card {
   position: relative;
-  background: var(--gradient-surface);
-  border: 1px solid var(--color-line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 253, 245, 0.92) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(228, 222, 247, 0.9);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   padding: var(--space-5);
@@ -345,10 +384,10 @@ a:hover {
 }
 
 .card:hover {
-  border-color: #cddcfb;
+  border-color: #CFC6F5;
 }
 
-/* Form inputs */
+/* Form inputs: soft pastel backgrounds and purple focus glow */
 .field {
   display: flex;
   flex-direction: column;
@@ -367,10 +406,10 @@ a:hover {
   padding: var(--space-3) var(--space-4);
   font: inherit;
   color: var(--color-text);
-  background: var(--color-white);
-  border: 1.5px solid #c9d6f2;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F9F8FF 100%);
+  border: 1.5px solid #D9D0F5;
   border-radius: var(--radius-md);
-  box-shadow: inset 0 1px 2px rgba(7, 26, 74, 0.04);
+  box-shadow: inset 0 1px 2px rgba(102, 85, 165, 0.05);
   transition:
     border-color var(--duration-fast) ease,
     box-shadow var(--duration-fast) ease,
@@ -378,37 +417,35 @@ a:hover {
 }
 
 .field-input::placeholder {
-  color: #7a88a6;
+  color: #958FB3;
 }
 
 .field-input:hover {
-  border-color: #8fb0f2;
+  border-color: #BDB0F0;
 }
 
 .field-input:focus-visible {
   outline: none;
-  border-color: var(--color-royal-500);
-  box-shadow: 0 0 0 4px rgba(59, 108, 240, 0.18);
+  border-color: var(--color-soft-purple);
+  box-shadow: 0 0 0 4px rgba(189, 176, 240, 0.35);
 }
 
-/* Invalid styling only after the user has interacted (:user-invalid).
-   The :invalid fallback is for browsers without :user-invalid support. */
 .field-input:user-invalid,
 .field-input[aria-invalid="true"] {
-  border-color: var(--color-danger-700);
-  background: #fff7f8;
+  border-color: #9C8EE0;
+  background: #F8F6FF;
 }
 
 .field-input:disabled {
-  background: #eef2fb;
-  color: #6b7898;
+  background: #F1EFF9;
+  color: #8E89A8;
   cursor: not-allowed;
 }
 
 .field-error {
   display: none;
   font-size: var(--text-sm);
-  color: var(--color-danger-700);
+  color: var(--color-deep-purple);
   font-weight: 600;
 }
 
@@ -417,7 +454,6 @@ a:hover {
   display: block;
 }
 
-/* Hint text under a field */
 .field-hint {
   font-size: var(--text-sm);
   color: var(--color-text-muted);
