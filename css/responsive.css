@@ -1,16 +1,17 @@
 /* =========================================================
-   RideNova responsive layer (mobile-first, CSS only)
-   Loaded last so it refines the existing pastel theme
-   without changing the desktop design.
+   RideNova mobile experience (CSS only, mobile-first)
+   Loaded last. Desktop layouts from base.css, dashboard.css,
+   pages.css and index.css stay as they are above 768px.
 
    Breakpoints:
-   - Small phones:     320px to 375px
-   - Standard phones:  376px to 480px
-   - Tablets:          481px to 768px
-   - Desktop:          769px and above (untouched)
+   - 320px to 359px : very small phones
+   - 360px to 389px : standard phones
+   - 390px to 429px : large phones
+   - 430px to 767px : large phones and small tablets
+   - 768px and up   : desktop styling (unchanged)
    ========================================================= */
 
-/* ---------- Global overflow protection ---------- */
+/* ---------- Global mobile safety ---------- */
 html,
 body {
   max-width: 100%;
@@ -31,8 +32,7 @@ iframe {
   min-width: 0;
 }
 
-/* ---------- Mobile hamburger (CSS-only toggle) ---------- */
-/* The checkbox is visually hidden but still focusable and keyboard operable */
+/* ---------- Hamburger toggle (CSS only, checkbox driven) ---------- */
 .nav-toggle {
   position: absolute;
   opacity: 0;
@@ -48,17 +48,17 @@ iframe {
   width: 44px;
   height: 44px;
   flex: none;
-  border-radius: var(--radius-md);
-  background: var(--color-white);
-  border: 1px solid var(--color-line);
-  box-shadow: var(--shadow-sm);
-  color: var(--color-royal-600);
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid #E4DEF7;
+  box-shadow: 0 6px 16px -8px rgba(102, 85, 165, 0.35);
+  color: #6655A5;
   cursor: pointer;
-  transition: background-color var(--duration-fast) ease, transform var(--duration-fast) var(--ease-out);
+  transition: background-color 160ms ease, transform 160ms ease;
 }
 
 .nav-toggle-label:hover {
-  background: var(--color-sky-100);
+  background: #DCEEFF;
   transform: translateY(-1px);
 }
 
@@ -67,9 +67,8 @@ iframe {
   height: 22px;
 }
 
-/* Keyboard focus ring for the hamburger */
 .nav-toggle:focus-visible + .nav-toggle-label {
-  outline: 3px solid var(--color-focus);
+  outline: 3px solid #83B9ED;
   outline-offset: 2px;
 }
 
@@ -85,56 +84,96 @@ iframe {
   display: block;
 }
 
-/* Dim backdrop behind the open drawer (CSS-only, label click closes) */
 .nav-backdrop {
   display: none;
 }
 
-/* ---------- Mobile drawer (below 768px) ---------- */
-@media (max-width: 768px) {
+/* ---------- Bottom navigation (mobile only) ---------- */
+.bottom-nav {
+  display: none;
+}
 
-  .app-shell {
-    grid-template-columns: minmax(0, 1fr);
+/* =========================================================
+   MOBILE (up to 767px)
+   ========================================================= */
+@media (max-width: 767px) {
+
+  /* Pastel page background tuned for phones */
+  body {
+    background:
+      radial-gradient(circle at 100% 0%, rgba(131, 185, 237, 0.28), transparent 50%),
+      radial-gradient(circle at 0% 100%, rgba(221, 245, 232, 0.6), transparent 55%),
+      linear-gradient(170deg, #F6F4FF 0%, #EEF4FF 60%, #F4FBF8 100%);
+    background-attachment: scroll;
+    padding-bottom: 88px; /* room for the bottom nav */
   }
 
-  /* Sidebar becomes an off-canvas drawer */
+  /* ---------- App shell: single column ---------- */
+  .app-shell {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 100vh;
+  }
+
+  /* ---------- Off-canvas rounded sidebar ---------- */
   .sidebar {
     position: fixed;
     top: 0;
     left: 0;
     bottom: 0;
     z-index: 60;
-    width: min(288px, 84vw);
+    width: min(300px, 84vw);
     height: 100vh;
     height: 100dvh;
     overflow-y: auto;
-    padding: var(--space-5) var(--space-4);
-    transform: translateX(-105%);
-    transition: transform 320ms var(--ease-out), box-shadow 320ms ease;
-    border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+    padding: 24px 18px 28px;
+    transform: translateX(-108%);
+    transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    border-radius: 0 28px 28px 0;
     box-shadow: none;
+  }
+
+  .sidebar::before {
+    display: none;
+  }
+
+  .sidebar-brand {
+    padding: 4px 6px 10px;
   }
 
   .sidebar-nav {
     flex-direction: column;
     overflow: visible;
-    gap: var(--space-1);
+    gap: 6px;
   }
 
   .nav-link {
     width: 100%;
-    padding: 12px 14px 12px 10px;
-    font-size: var(--text-base);
+    min-height: 52px;
+    padding: 10px 14px 10px 10px;
+    font-size: 1rem;
+    border-radius: 18px;
+  }
+
+  .nav-link svg {
+    width: 20px;
+    height: 20px;
+    padding: 8px;
+    border-radius: 14px;
+  }
+
+  .nav-link[aria-current="page"] {
+    box-shadow: 0 10px 22px -10px rgba(131, 185, 237, 0.9);
   }
 
   .sidebar-user {
     display: flex;
+    margin-top: 16px;
   }
 
-  /* Open state: the checkbox sits before the sidebar in the markup */
+  /* Open drawer: the checkbox sits before the sidebar in the markup */
   .nav-toggle:checked ~ .sidebar {
     transform: translateX(0);
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 30px 60px -20px rgba(7, 26, 74, 0.6);
+    box-shadow: 0 30px 60px -20px rgba(102, 85, 165, 0.45);
   }
 
   .nav-toggle:checked ~ .nav-backdrop {
@@ -142,7 +181,7 @@ iframe {
     position: fixed;
     inset: 0;
     z-index: 55;
-    background: rgba(7, 26, 74, 0.35);
+    background: rgba(58, 47, 107, 0.28);
     backdrop-filter: blur(3px);
     -webkit-backdrop-filter: blur(3px);
     cursor: pointer;
@@ -153,98 +192,216 @@ iframe {
     display: inline-flex;
   }
 
-  /* Top bar: hamburger, breadcrumb hidden, compact actions */
-  .topbar {
-    padding: var(--space-3) var(--space-4);
-    gap: var(--space-3);
+  /* ---------- Compact top navbar (sticky) ---------- */
+  .main {
+    min-width: 0;
   }
 
-  .topbar > .nav-toggle-label {
-    margin-right: 0;
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: rgba(255, 253, 245, 0.92);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border-bottom: 1px solid rgba(228, 222, 247, 0.9);
+    box-shadow: 0 6px 18px -14px rgba(102, 85, 165, 0.45);
   }
 
   .breadcrumb {
     display: none;
   }
 
+  /* Brand in the top bar (logo + wordmark) */
+  .topbar::before {
+    content: "";
+  }
+
   .topbar-actions {
-    margin-left: auto;
-    gap: var(--space-2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-self: end;
   }
 
   .topbar-user {
     display: none;
   }
 
-  .content {
-    padding: var(--space-4);
-    gap: var(--space-4);
+  .topbar > .topbar-actions .avatar {
+    display: inline-flex;
+    width: 38px;
+    height: 38px;
+    font-size: 12px;
   }
 
-  .page-header h1,
-  .index-hero h1,
-  .login-card-header h1 {
-    font-size: clamp(1.5rem, 1.1rem + 2vw, 1.875rem);
-    overflow-wrap: anywhere;
-  }
-
-  .page-header p {
-    font-size: var(--text-sm);
-  }
-
-  /* Stats: 2 columns, compact tiles */
-  .mini-stats,
-  .stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-3);
-  }
-
-  .mini-stat,
-  .stat-card {
-    padding: var(--space-3) var(--space-3);
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-2);
-  }
-
-  .mini-stat .stat-icon,
-  .stat-icon {
+  .notify {
     width: 40px;
     height: 40px;
   }
 
-  .mini-stat-value,
-  .stat-value {
-    font-size: var(--text-xl);
-    overflow-wrap: anywhere;
+  /* ---------- Content and typography ---------- */
+  .content {
+    padding: 16px 14px 24px;
+    gap: 16px;
   }
 
-  .mini-stat-label,
-  .stat-label {
-    font-size: var(--text-xs);
-  }
-
-  /* Toolbar and actions stack */
   .page-toolbar {
     flex-direction: column;
     align-items: stretch;
-    gap: var(--space-3);
+    gap: 12px;
+  }
+
+  .page-header h1,
+  .index-hero h1,
+  .login-welcome h1 {
+    font-size: clamp(1.45rem, 1.1rem + 2vw, 1.75rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .page-header p {
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .section-head {
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .section-head h2 {
+    font-size: 1.05rem;
+  }
+
+  /* ---------- Cards and glass surfaces ---------- */
+  .card {
+    padding: 16px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 10px 24px -14px rgba(102, 85, 165, 0.35), 0 6px 14px -10px rgba(131, 185, 237, 0.3);
+  }
+
+  .card:hover {
+    transform: none;
+  }
+
+  /* ---------- Stat grid: two columns, compact tiles ---------- */
+  .stats-grid,
+  .mini-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .stat-card,
+  .mini-stat {
+    padding: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    border-radius: 20px;
+  }
+
+  .stat-card:hover,
+  .mini-stat:hover {
+    transform: none;
+  }
+
+  .stat-icon,
+  .mini-stat .stat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+  }
+
+  .stat-icon svg,
+  .mini-stat .stat-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .stat-value,
+  .mini-stat-value {
+    font-size: 1.2rem;
+    overflow-wrap: anywhere;
+  }
+
+  .stat-label,
+  .mini-stat-label {
+    font-size: 0.78rem;
+    line-height: 1.3;
+  }
+
+  .trend {
+    font-size: 0.78rem;
+  }
+
+  /* ---------- Earnings hero ---------- */
+  .earnings {
+    padding: 20px 18px;
+  }
+
+  .earnings-amount {
+    font-size: 1.9rem;
+    overflow-wrap: anywhere;
+  }
+
+  .bars {
+    height: 96px;
+  }
+
+  .earnings-split {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* ---------- Page layout stacking ---------- */
+  .dash-grid,
+  .split-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .table-card,
+  .list-card {
+    padding: 16px;
+  }
+
+  /* ---------- Buttons: large, comfortable tap targets ---------- */
+  .btn {
+    min-height: 50px;
+    padding: 12px 20px;
+    font-size: 0.98rem;
+    border-radius: 999px;
+  }
+
+  .btn-sm {
+    min-height: 40px;
+    padding: 8px 14px;
+    font-size: 0.85rem;
   }
 
   .page-actions {
     width: 100%;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 
   .page-actions .btn {
     width: 100%;
   }
 
-  /* Filter bar stacks; search and selects go full width */
+  /* ---------- Search and filters: stacked and full width ---------- */
   .filter-bar {
     flex-direction: column;
     align-items: stretch;
+    gap: 10px;
   }
 
   .search,
@@ -253,111 +410,255 @@ iframe {
     width: 100%;
   }
 
-  /* Tables: only the wrapper scrolls, never the page */
+  .search .field-input,
+  .filter-select {
+    min-height: 50px;
+    border-radius: 999px;
+    font-size: 16px; /* avoids iOS zoom on focus */
+  }
+
+  /* ---------- Forms: full width, rounded, roomy ---------- */
+  .field {
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .field-label {
+    font-size: 0.9rem;
+    padding-left: 4px;
+  }
+
+  .field-input {
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 16px;
+    font-size: 16px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F9F8FF 100%);
+  }
+
+  .setting-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 16px 0;
+  }
+
+  .setting-control,
+  .setting-row .filter-select {
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+
+  .setting-row .check {
+    justify-content: flex-start;
+  }
+
+  /* ---------- Tables: stacked information cards (phones) ---------- */
   .table-scroll {
-    max-width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+    border: none;
+    background: transparent;
+    overflow: visible;
   }
 
   .data-table {
-    min-width: 560px;
+    min-width: 0;
+    width: 100%;
+    display: block;
+    border: none;
+    background: transparent;
   }
 
-  .data-table td,
-  .data-table th {
-    padding: var(--space-2) var(--space-3);
+  .data-table caption,
+  .data-table thead {
+    display: none;
   }
 
-  .cell-actions {
-    gap: var(--space-2);
+  .data-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
 
-  .cell-actions .btn-sm {
-    min-height: 40px;
-    padding: 8px 14px;
+  .data-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px 12px;
+    padding: 14px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #E4DEF7;
+    box-shadow: 0 8px 18px -12px rgba(102, 85, 165, 0.35);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+
+  .data-table tr:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 26px -14px rgba(102, 85, 165, 0.4);
+  }
+
+  .data-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 14px 26px -14px rgba(102, 85, 165, 0.4), inset 3px 0 0 #83B9ED;
+  }
+
+  .data-table td {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0;
+    border: none;
+    min-width: 0;
+    font-size: 0.9rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .data-table td::before {
+    content: attr(data-label);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6D6893;
+  }
+
+  .data-table td:first-child {
+    grid-column: 1 / -1;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed #E4DEF7;
+    font-size: 1rem;
+  }
+
+  .data-table td:first-child::before {
+    content: none;
+  }
+
+  .data-table td:last-child {
+    grid-column: 1 / -1;
+    padding-top: 6px;
+    border-top: 1px dashed #E4DEF7;
+  }
+
+  .data-table td:last-child::before {
+    content: none;
+  }
+
+  .data-table .cell-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    white-space: normal;
+  }
+
+  .data-table .cell-actions .btn {
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 6px;
+  }
+
+  .data-table .cell-person {
+    min-width: 0;
+  }
+
+  .data-table .meter {
+    min-width: 0;
+  }
+
+  /* Tables that cannot stack keep a contained horizontal scroll */
+  .table-scroll--wide .data-table {
+    display: table;
+    min-width: 620px;
   }
 
   .table-footer {
     flex-direction: column;
     align-items: stretch;
     text-align: center;
+    gap: 12px;
   }
 
   .pagination {
     justify-content: center;
     flex-wrap: wrap;
+    gap: 8px;
   }
 
-  /* Cards and split panels stack */
-  .split-grid,
-  .dash-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
+  .page-link {
+    min-width: 40px;
+    height: 40px;
   }
 
-  .card {
-    padding: var(--space-4);
+  /* ---------- Tracking (mobile) ---------- */
+  .map-placeholder {
+    height: 220px;
+    border-radius: 24px;
+    margin-bottom: 16px;
   }
 
-  .earnings-amount {
-    font-size: var(--text-2xl);
+  .map-pin {
+    width: 32px;
+    height: 32px;
   }
 
-  .bars {
-    height: 96px;
+  .timeline li {
+    padding-left: 28px;
   }
 
-  .section-head {
+  .timeline-dot {
+    width: 12px;
+    height: 12px;
+  }
+
+  .side-card {
+    padding: 18px;
+  }
+
+  /* ---------- Login (mobile) ---------- */
+  .login-page {
+    padding: 20px 14px 32px;
     align-items: flex-start;
   }
 
-  /* Forms: full width, stacked, easy taps */
-  .field-input,
-  .filter-select,
-  .setting-control {
-    width: 100%;
-    min-width: 0;
-    min-height: 48px;
+  .login-card {
+    max-width: 100%;
+    padding: 28px 20px 24px;
+    border-radius: 28px;
   }
 
-  .setting-row {
+  .cute-scene {
+    max-width: 230px;
+    height: 118px;
+  }
+
+  .dreamy-login .login-submit {
+    min-height: 54px;
+    font-size: 1.05rem;
+  }
+
+  .login-options {
     flex-direction: column;
-    align-items: stretch;
-    gap: var(--space-2);
+    align-items: flex-start;
+    gap: 10px;
   }
 
-  .setting-control {
-    flex: 1 1 100%;
-  }
-
-  .btn {
-    min-height: 48px;
-  }
-
-  /* Index (landing) page */
+  /* ---------- Index (landing) page (mobile) ---------- */
   .index-header {
-    padding: var(--space-3) var(--space-4);
-    gap: var(--space-3);
+    padding: 12px 14px;
+    gap: 10px;
   }
 
   .index-header .index-nav .btn {
     min-height: 40px;
     padding: 8px 16px;
-    font-size: var(--text-sm);
+    font-size: 0.9rem;
   }
 
   .index-main {
-    padding: var(--space-6) var(--space-4);
-    gap: var(--space-6);
-  }
-
-  .index-hero {
-    text-align: left;
-  }
-
-  .index-lead {
-    font-size: var(--text-base);
+    padding: 28px 14px 32px;
+    gap: 28px;
   }
 
   .index-actions {
@@ -375,134 +676,182 @@ iframe {
   }
 
   .index-footer {
-    padding: var(--space-4);
+    padding: 16px;
   }
 
-  /* Login page: stacked, compact visual header */
-  .login-page {
-    grid-template-columns: minmax(0, 1fr);
+  /* ---------- Bottom navigation: fixed, pastel, thumb friendly ---------- */
+  .bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+    z-index: 50;
+    gap: 4px;
+    padding: 8px;
+    margin: 0;
+    list-style: none;
+    border-radius: 26px;
+    background: rgba(255, 253, 245, 0.92);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 16px 34px -14px rgba(102, 85, 165, 0.45), 0 6px 14px -8px rgba(131, 185, 237, 0.4);
   }
 
-  .login-panel {
-    padding: var(--space-5) var(--space-4) var(--space-6);
-  }
-
-  .login-card {
-    padding: var(--space-6) var(--space-5);
-    max-width: 100%;
-  }
-
-  .login-options {
+  .bottom-nav a {
+    display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 56px;
+    padding: 6px 4px;
+    border-radius: 18px;
+    color: #6655A5;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
   }
 
-  .login-submit {
-    min-height: 52px;
+  .bottom-nav a svg {
+    width: 22px;
+    height: 22px;
+    flex: none;
+  }
+
+  .bottom-nav a:hover {
+    background: rgba(220, 238, 255, 0.7);
+    color: #3A2F6B;
+    transform: translateY(-2px);
+  }
+
+  .bottom-nav a[aria-current="page"] {
+    background: linear-gradient(135deg, #DCEEFF 0%, #BDB0F0 100%);
+    color: #3A2F6B;
+    box-shadow: 0 8px 18px -8px rgba(131, 185, 237, 0.9);
+  }
+
+  .bottom-nav a:focus-visible {
+    outline: 3px solid #83B9ED;
+    outline-offset: 2px;
+  }
+
+  /* Mint highlight for the "Profile" item */
+  .bottom-nav a.bn-profile[aria-current="page"] {
+    background: linear-gradient(135deg, #DDF5E8 0%, #DCEEFF 100%);
+  }
+
+  /* ---------- Buttons: soft gradients on mobile ---------- */
+  .btn-primary {
+    background: linear-gradient(120deg, #BDB0F0 0%, #9C8EE0 55%, #83B9ED 100%);
+  }
+
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.9);
+  }
+
+  /* ---------- Motion safety ---------- */
+  @keyframes fade-in-backdrop {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 }
 
-/* ---------- Small phones: 320px to 375px ---------- */
-@media (max-width: 375px) {
+/* =========================================================
+   Narrow phones: 320px to 389px
+   ========================================================= */
+@media (max-width: 389px) {
   .content {
-    padding: var(--space-3);
+    padding: 14px 12px 22px;
   }
 
-  .topbar {
-    padding: var(--space-3);
+  .stats-grid,
+  .mini-stats {
+    gap: 10px;
   }
 
-  .topbar .notify {
-    width: 40px;
-    height: 40px;
-  }
-
-  .mini-stats,
-  .stats-grid {
-    gap: var(--space-2);
-  }
-
-  .mini-stat-value,
-  .stat-value {
-    font-size: var(--text-lg);
+  .stat-value,
+  .mini-stat-value {
+    font-size: 1.05rem;
   }
 
   .mini-stat-label,
   .stat-label {
-    font-size: 11px;
+    font-size: 0.72rem;
   }
 
-  .page-header h1,
-  .index-hero h1 {
-    font-size: 1.4rem;
+  .bottom-nav {
+    left: 8px;
+    right: 8px;
+    padding: 6px;
+    border-radius: 22px;
   }
 
-  .card {
-    padding: var(--space-3);
-    border-radius: var(--radius-md);
+  .bottom-nav a {
+    font-size: 0.64rem;
+    min-height: 52px;
   }
 
-  .brand .brand-name,
-  .sidebar-brand .brand-name {
-    font-size: var(--text-base);
+  .bottom-nav a svg {
+    width: 20px;
+    height: 20px;
   }
 
-  .brand-mark {
-    width: 32px;
-    height: 32px;
+  .data-table .cell-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .data-table tr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .data-table td:first-child,
+  .data-table td:last-child {
+    grid-column: 1;
   }
 
   .login-card {
-    padding: var(--space-5) var(--space-4);
+    padding: 24px 16px 20px;
   }
 
-  .login-visual-copy h2 {
-    font-size: var(--text-lg);
+  .login-welcome h1 {
+    font-size: 1.5rem;
+  }
+
+  .topbar {
+    padding: 8px 10px;
   }
 }
 
-/* ---------- Standard phones: 376px to 480px ---------- */
-@media (min-width: 376px) and (max-width: 480px) {
-  .mini-stats,
-  .stats-grid {
+/* =========================================================
+   Large phones and small tablets: 430px to 767px
+   ========================================================= */
+@media (min-width: 430px) and (max-width: 767px) {
+  .stats-grid,
+  .mini-stats {
+    gap: 14px;
+  }
+
+  .data-table tr {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .index-hero h1 {
-    font-size: 1.75rem;
+  .data-table .cell-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .login-card {
+    max-width: 440px;
+    margin: 0 auto;
   }
 }
 
-/* ---------- Tablets: 481px to 768px ---------- */
-@media (min-width: 481px) and (max-width: 768px) {
-  .mini-stats,
-  .stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .page-actions {
-    width: auto;
-  }
-
-  .data-table {
-    min-width: 640px;
-  }
-
-  .index-actions {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-
-  .index-actions .btn {
-    width: auto;
-    min-width: 200px;
-  }
-}
-
-/* ---------- Desktop: 769px and above ---------- */
-/* Existing desktop layouts in dashboard.css, pages.css and base.css
-   apply unchanged. The hamburger is hidden here. */
-@media (min-width: 769px) {
+/* ---------- Tablet and desktop: restore the normal layout ---------- */
+@media (min-width: 768px) {
   .nav-toggle-label {
     display: none !important;
   }
@@ -510,9 +859,13 @@ iframe {
   .nav-backdrop {
     display: none !important;
   }
+
+  .bottom-nav {
+    display: none !important;
+  }
 }
 
-/* ---------- Motion safety ---------- */
+/* ---------- Motion safety for everyone ---------- */
 @keyframes fade-in-backdrop {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -521,6 +874,8 @@ iframe {
 @media (prefers-reduced-motion: reduce) {
   .sidebar,
   .nav-toggle-label,
+  .bottom-nav a,
+  .data-table tr,
   .nav-toggle:checked ~ .nav-backdrop {
     transition: none !important;
     animation: none !important;
