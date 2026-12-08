@@ -1,5 +1,5 @@
 /* =========================================================
-   Login page styles (premium theme)
+   Login page styles (premium pastel theme)
    Split layout: brand visual panel + form card.
    Depends on css/base.css for tokens and shared components.
    ========================================================= */
@@ -334,6 +334,17 @@
 
 .login-card-header p {
   color: var(--color-text-muted);
+}
+
+/* Demo notice (frontend-only, no real authentication) */
+.demo-notice {
+  margin-bottom: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--color-sky-100), var(--color-purple-100));
+  border: 1px solid #d6e4ff;
+  font-size: var(--text-sm);
+  color: var(--color-navy-800);
 }
 
 /* Form layout */

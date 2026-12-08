@@ -49,8 +49,6 @@
   }
   </script>
 
-  <!-- Font: one modern sans-serif, loaded with font-display swap.
-       Falls back to the system font stack in base.css if unavailable. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
@@ -60,7 +58,6 @@
 </head>
 <body>
 
-  <!-- Skip link for keyboard users -->
   <a class="skip-link" href="#login-form">Skip to login form</a>
 
   <div class="login-page">
@@ -69,7 +66,6 @@
     <aside class="login-visual" aria-label="RideNova introduction">
 
       <div class="brand">
-        <!-- Logo mark: a wheel with a speed line and nova spark -->
         <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
           <circle cx="24" cy="24" r="20" fill="none" stroke="#5cc2f2" stroke-width="4"/>
           <circle cx="24" cy="24" r="6" fill="#ffffff"/>
@@ -119,8 +115,14 @@
           <p>Log in to manage bike ride bookings and parcel deliveries.</p>
         </header>
 
-        <!-- Static demo form: submits to dashboard.html, no authentication -->
-        <form class="login-form" id="login-form" action="dashboard.html" method="get" novalidate-off>
+        <!-- Demo notice: no real authentication is performed -->
+        <p class="demo-notice" role="note">
+          Demo mode: any details open the dashboard. No real authentication is performed.
+        </p>
+
+        <!-- Frontend-only demo form. Submits with POST to the local dashboard.html.
+             No server, API or database request is made by this page. -->
+        <form class="login-form" id="login-form" action="dashboard.html" method="post">
 
           <div class="field">
             <label class="field-label" for="email">Email address</label>
